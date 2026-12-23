@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
   ExternalLink,
   GitBranch as Github,
-  GraduationCap,
   Mail,
   Menu,
   X,
@@ -13,31 +12,23 @@ import {
 import {
   achievements,
   certifications,
-  contact,
   education,
   experience,
   navItems,
   profile,
   projects,
-  researchTopics,
   skills,
   socialLinks,
-  workshop,
-  workflowStages,
+  workshops,
   type Project,
   type ProjectFilter,
 } from './data/content'
 import HardwareScene from './components/HardwareScene'
+import portraitPhoto from './assets/manish-portrait.jpeg'
+import campusPhoto from './assets/manish-campus.png'
 import './App.css'
 
 const projectFilters: ProjectFilter[] = ['IoT', 'Firmware', 'Edge AI']
-const primaryNav = [
-  { label: 'Work', id: 'projects' },
-  { label: 'About', id: 'about' },
-  { label: 'Stack', id: 'skills' },
-  { label: 'Proof', id: 'achievements' },
-  { label: 'Contact', id: 'contact' },
-]
 
 function SectionHeading({
   id,
@@ -65,9 +56,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [projectFilter, setProjectFilter] = useState<ProjectFilter | 'All'>('All')
-  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
-  const [formMessage, setFormMessage] = useState('')
-  const submissionInProgress = useRef(false)
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -132,47 +120,6 @@ function App() {
       ? projects
       : projects.filter((project) => project.filters.includes(projectFilter))
 
-  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (submissionInProgress.current) return
-    submissionInProgress.current = true
-    setFormStatus('sending')
-    setFormMessage('')
-    const form = event.currentTarget
-
-    if (!contact.formspreeEndpoint) {
-      setFormStatus('error')
-      setFormMessage(
-        'The contact form is not connected yet. Please use GitHub or add your Formspree endpoint to .env.local.',
-      )
-      submissionInProgress.current = false
-      return
-    }
-
-    try {
-      const response = await fetch(contact.formspreeEndpoint, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      })
-
-      if (!response.ok) {
-        setFormStatus('error')
-        setFormMessage('Your message could not be sent. Please try again or contact me on GitHub.')
-        return
-      }
-
-      form.reset()
-      setFormStatus('success')
-      setFormMessage('Thanks for reaching out. Your message has been sent.')
-    } catch {
-      setFormStatus('error')
-      setFormMessage('A network error prevented your message from sending. Please try again.')
-    } finally {
-      submissionInProgress.current = false
-    }
-  }
-
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -199,7 +146,7 @@ function App() {
             className={`navigation${menuOpen ? ' is-open' : ''}`}
             aria-label="Main navigation"
           >
-            {primaryNav.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
@@ -221,12 +168,18 @@ function App() {
 
       <main id="main">
         <section className="hero" id="home" aria-labelledby="hero-title">
+          <div className="hero-marquee" aria-hidden="true">
+            <div className="hero-marquee-track">
+              <span>BUILD · DEBUG · MEASURE · REPEAT ·&nbsp;</span>
+              <span>BUILD · DEBUG · MEASURE · REPEAT ·&nbsp;</span>
+            </div>
+          </div>
           <div className="hero-inner">
             <div className="hero-copy">
-              <p className="hero-kicker"><span className="availability-dot" /> AVAILABLE <span className="kicker-divider">·</span> EMBEDDED &amp; IOT</p>
-              <h1 id="hero-title">Manish <span>Pal</span></h1>
-              <p className="hero-tagline">Hardware + firmware builds that survive real benches.</p>
-              <p className="hero-description">ECE student in Meerut, India. I build with microcontrollers, sensors, and the occasional stubborn circuit.</p>
+              <p className="hero-kicker"><span className="availability-dot" /> ECE STUDENT <span className="kicker-divider">·</span> MEERUT, INDIA</p>
+              <h1 id="hero-title">BUILDING<br />THINGS THAT<br /><span>WORK.</span></h1>
+              <p className="hero-tagline">Embedded systems, firmware, and hardware debugging.</p>
+              <p className="hero-description">I’m {profile.name}, an ECE student building with microcontrollers, sensors, and the occasional stubborn circuit.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">Explore Builds <ArrowRight size={17} /></a>
                 <a className="button button-secondary" href={socialLinks.resume} download>Resume <ArrowUpRight size={15} /></a>
@@ -250,27 +203,26 @@ function App() {
 
         <section className="content-section about-section" id="about" aria-labelledby="about-title">
           <div className="section-container">
-            <SectionHeading id="about-title" index="01" eyebrow="A little about me" title="I learn by tracing the fault." description="Most of my best lessons have started with a circuit that did not behave the way I expected." />
+            <SectionHeading id="about-title" index="01" eyebrow="About / the person behind the board" title="Code is only half the circuit." description="I like the part where firmware meets a real board, a real signal, and a fault that needs finding." />
             <div className="about-layout">
               <div className="about-copy reveal">
                 <p>{profile.about}</p>
                 <p>{profile.aboutMore}</p>
-                <div className="about-note"><span className="note-line" /><span>Build. Debug. Measure. Optimize.</span></div>
+                <div className="about-note"><span className="note-line" /><span>Build. Debug. Measure. Repeat.</span></div>
               </div>
-              <aside className="about-facts reveal" aria-label="Profile details">
-                <div className="fact-row"><span>Currently</span><strong>{profile.role}</strong></div>
-                <div className="fact-row"><span>Focus</span><strong>Embedded systems &amp; firmware</strong></div>
-                <div className="fact-row"><span>Currently learning</span><strong>Signal processing &amp; measurement calibration</strong></div>
-                <div className="fact-row"><span>Location</span><strong>{profile.location}</strong></div>
-                <div className="fact-row"><span>Hands-on experience</span><strong>~ 3.5 years in electronics</strong></div>
-              </aside>
+              <div className="about-stats reveal" aria-label="Education and experience at a glance">
+                <article><strong>25–29</strong><span>ECE · AKTU</span></article>
+                <article><strong>03</strong><span>YEARS · ELECTRONICS</span></article>
+                <article><strong>02</strong><span>MONTHS · INTERNSHIP</span></article>
+                <article><strong>{String(projects.length).padStart(2, '0')}</strong><span>PROJECTS SHARED</span></article>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="content-section skills-section" id="skills" aria-labelledby="skills-title">
           <div className="section-container">
-            <SectionHeading id="skills-title" index="02" eyebrow="Tools I work with" title="A toolkit still in progress." description="Working knowledge where I build; exploring where I’m still learning. No inflated scores, just the tools and concepts I use." />
+            <SectionHeading id="skills-title" index="02" eyebrow="Skills / credentials" title="Bench tools and proof of work." description="Three practical groups. No percentage bars, just the boards, protocols, and repair work I use." />
             <div className="skills-grid">
               {skills.map((group, index) => (
                 <article className="skill-card reveal" key={group.label} style={{ '--card-index': index } as CSSProperties}>
@@ -280,20 +232,28 @@ function App() {
                 </article>
               ))}
             </div>
-            <div className="research-interests reveal">
-              <div><p className="eyebrow"><span>IN PROGRESS</span></p><h3>Questions I’m exploring</h3></div>
-              <ul>{researchTopics.map(([topic]) => <li key={topic}>{topic}</li>)}</ul>
-            </div>
-            <div className="workflow reveal">
-              <div>
-                <p className="eyebrow"><span>ENGINEERING WORKFLOW</span></p>
-                <h3>From problem to tested iteration.</h3>
+            <div className="credentials" id="achievements">
+              <p className="eyebrow"><span>EXPERIENCE / EDUCATION / CREDENTIALS</span></p>
+              <div className="credentials-grid">
+                <article className="credential-card">
+                  <h3>Experience</h3>
+                  {experience.map((item) => <div className="credential-entry" key={item.title}><strong>{item.title}</strong><span>{item.duration} · {item.date}</span><p>{item.description}</p></div>)}
+                </article>
+                <article className="credential-card">
+                  <h3>Education</h3>
+                  <div className="credential-entry"><strong>{education.degree}</strong><span>{education.field}</span><p>{education.institution} · {education.location}</p></div>
+                  <h4>Certificates</h4>
+                  <ul>{certifications.map((certification) => <li key={certification}>{certification}</li>)}</ul>
+                </article>
+                <article className="credential-card credential-wide">
+                  <h3>Paper &amp; recognition</h3>
+                  <ul>{achievements.map((achievement) => <li key={achievement.title}><strong>{achievement.title}</strong><span>{achievement.detail}</span></li>)}</ul>
+                </article>
+                <article className="credential-card credential-wide">
+                  <h3>Workshops</h3>
+                  <ul>{workshops.map((item) => <li key={item}>{item}</li>)}</ul>
+                </article>
               </div>
-              <ol>
-                {workflowStages.map((stage, index) => (
-                  <li key={stage}><span>0{index + 1}</span>{stage}</li>
-                ))}
-              </ol>
             </div>
           </div>
         </section>
@@ -301,7 +261,7 @@ function App() {
         <section className="content-section projects-section" id="projects" aria-labelledby="projects-title">
           <div className="section-container">
             <div className="projects-heading">
-              <SectionHeading id="projects-title" index="03" eyebrow="Selected work" title="Projects built to learn by doing." description="A mix of active builds, explorations, and concepts. Status and next steps are kept explicit." />
+              <SectionHeading id="projects-title" index="03" eyebrow="Selected work" title="Projects built to learn by doing." description="Eleven project entries, from shipped builds to clearly marked plans. Expand a row for the hardware, approach, and next steps." />
               <span className="project-count"><strong>{String(projects.length).padStart(2, '0')}</strong><span>PROJECTS<br />SHARED</span></span>
             </div>
 
@@ -325,7 +285,6 @@ function App() {
                 <ProjectCard
                   key={project.id}
                   project={project}
-                  featured={project.id === 'nexus-6'}
                   index={index}
                 />
               ))}
@@ -336,114 +295,17 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section journey-section" id="experience" aria-labelledby="journey-title">
-          <div className="section-container">
-            <SectionHeading id="journey-title" index="04" eyebrow="Experience & education" title="Learning happens at the bench." description="Practical electronics experience and engineering education shaped by real troubleshooting, prototyping, and system-level thinking." />
-            <div className="journey-grid">
-              <div className="timeline">
-                <h3 className="subsection-heading">Experience</h3>
-                {experience.map((item, index) => (
-                  <article className="timeline-item reveal" key={item.title} style={{ '--card-index': index } as CSSProperties}>
-                    <span className={`timeline-marker${index > 0 ? ' is-muted' : ''}`} aria-hidden="true" />
-                    <div className="timeline-content">
-                      <p className="timeline-date">{item.date}<span>{item.duration}</span></p>
-                      <h4>{item.title}</h4>
-                      <p>{item.description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <div className="journey-aside">
-                <article className="education-card reveal">
-                  <div className="education-icon"><GraduationCap size={21} /></div>
-                  <p className="eyebrow"><span>EDUCATION</span></p>
-                  <h3>{education.degree}</h3>
-                  <p>{education.field}</p>
-                  <strong>{education.institution}</strong>
-                  <span>{education.location}</span>
-                  <small>Currently pursuing</small>
-                </article>
-                <article className="cert-card reveal">
-                  <p className="eyebrow"><span>CERTIFICATIONS</span></p>
-                  <h3>Learning, documented.</h3>
-                  <ul>
-                    {certifications.map((certification) => (
-                      <li key={certification}>
-                        <span>{certification}</span>
-                        <small>Recorded achievement / recognition</small>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="placeholder-note">More credentials can be added as formal documentation becomes available.</p>
-                </article>
-                <div className="achievement-card reveal" id="achievements">
-                  <p className="eyebrow"><span>ACHIEVEMENTS</span></p>
-                  <ul>
-                    {achievements.map((achievement) => (
-                      <li key={achievement.title}><strong>{achievement.title}</strong><span>{achievement.detail}</span></li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="content-section workshop-section" id="workshops" aria-labelledby="workshop-title">
-          <div className="section-container">
-            <SectionHeading id="workshop-title" index="05" eyebrow="Workshop & leadership" title="Technical communication that moves beyond the bench." description="A practical workshop format focused on embedded fundamentals, sensor interfacing, and hands-on project thinking." />
-            <div className="workshop-panel reveal">
-              <div>
-                <p className="eyebrow"><span>WORKSHOP</span></p>
-                <h3>{workshop.title}</h3>
-              </div>
-              <ul>
-                <li>{workshop.mentor}</li>
-                <li>{workshop.studentCoordinator}</li>
-                <li>{workshop.facultyCoordinator}</li>
-                <li>{workshop.venue}</li>
-                <li>{workshop.schedule}</li>
-                <li>{workshop.audience}</li>
-              </ul>
-              <div className="workshop-topics">
-                {workshop.topics.map((topic) => <span key={topic}>{topic}</span>)}
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="content-section contact-section" id="contact" aria-labelledby="contact-title">
-          <div className="section-container contact-layout">
-            <div className="contact-copy reveal">
-              <SectionHeading id="contact-title" index="06" eyebrow="Get in touch" title="Have a good problem to solve?" description="Open to embedded engineering internships, entry-level opportunities, and technically meaningful collaborations." />
-              <a className="contact-github" href={socialLinks.github} target="_blank" rel="noreferrer">
-                <Github size={18} /><span>Reach out on GitHub</span><ArrowUpRight size={16} />
-              </a>
-              <a className="contact-link" href={`mailto:${socialLinks.email}`}>
-                <Mail size={18} /><span>{socialLinks.email}</span>
-              </a>
-              <a className="contact-link" href={socialLinks.linkedin} target="_blank" rel="noreferrer">
-                <span className="linkedin-icon" aria-hidden="true">in</span><span>LinkedIn</span>
-              </a>
+          <div className="contact-inner reveal">
+            <p className="eyebrow">CONTACT / OPEN TO GOOD PROBLEMS</p>
+            <h2 id="contact-title">LET&apos;S BUILD<br />SOMETHING.</h2>
+            <a className="contact-cta" href={`mailto:${socialLinks.email}`}>Start a conversation <ArrowUpRight size={18} /></a>
+            <div className="contact-links" aria-label="Contact details">
+              <a href={`mailto:${socialLinks.email}`}><Mail size={15} />{socialLinks.email}</a>
+              <a href={`tel:${socialLinks.phone}`}><span>PH</span>{socialLinks.phone}</a>
+              <a href={socialLinks.github} target="_blank" rel="noreferrer"><Github size={15} />GitHub</a>
+              <a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><span className="linkedin-icon" aria-hidden="true">in</span>LinkedIn</a>
             </div>
-
-            <form className="contact-form reveal" onSubmit={handleContactSubmit}>
-              <p className="form-heading">Send a message</p>
-              <label htmlFor="contact-name">Your name</label>
-              <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Name" required minLength={2} />
-              <label htmlFor="contact-email">Email address</label>
-              <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
-              <label htmlFor="contact-subject">Subject</label>
-              <input id="contact-subject" name="subject" type="text" placeholder="Project collaboration / internship / question" required minLength={3} />
-              <label htmlFor="contact-message">What would you like to discuss?</label>
-              <textarea id="contact-message" name="message" rows={4} placeholder="A little about your idea..." required minLength={10} />
-              <button className="button button-primary form-submit" type="submit" disabled={formStatus === 'sending'}>
-                {formStatus === 'sending' ? 'Sending…' : 'Send message'} <ArrowRight size={17} />
-              </button>
-              <p className={`form-status ${formStatus}`} aria-live="polite" role={formStatus === 'error' ? 'alert' : 'status'}>
-                {formMessage || 'Your message is only sent when a form endpoint is configured.'}
-              </p>
-            </form>
           </div>
         </section>
       </main>
@@ -454,10 +316,11 @@ function App() {
             <span className="brand-mark">MP</span>
             <span className="brand-name">MANISH PAL<span> / ECE</span></span>
           </a>
-          <p>Building close to the metal.<br /><span>One thoughtful iteration at a time.</span></p>
-          <nav className="footer-links" aria-label="Footer navigation">
-            {navItems.map((item) => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}
+          <nav className="footer-links" aria-label="Contact links">
+            <a href={`mailto:${socialLinks.email}`}>{socialLinks.email}</a>
+            <a href={`tel:${socialLinks.phone}`}>{socialLinks.phone}</a>
             <a href={socialLinks.github} target="_blank" rel="noreferrer">GitHub <ExternalLink size={12} /></a>
+            <a href={socialLinks.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={12} /></a>
           </nav>
         </div>
         <div className="footer-bottom">
@@ -469,62 +332,68 @@ function App() {
   )
 }
 
-function ProjectCard({ project, featured, index }: { project: Project; featured: boolean; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className={`project-card reveal${featured ? ' featured-project' : ''}`} style={{ '--card-index': index } as CSSProperties}>
-      <div className="project-card-meta">
-        <span className="project-number">{project.number} <span>/ {project.category}</span></span>
-      <span className={`project-status status-${project.status.toLowerCase().replaceAll(' ', '-')}`}>
-          <span />{project.status === 'Completed' ? 'Shipped' : project.status === 'In Progress' ? 'Active' : 'Planned'}
+    <details className="project-row reveal" style={{ '--card-index': index } as CSSProperties}>
+      <summary>
+        <span className="project-number">{project.number}</span>
+        <span className="project-name-block">
+          <span className={`project-status status-${project.status.toLowerCase().replaceAll(' ', '-')}`}>
+            <span />{project.status === 'Completed' ? 'Shipped' : project.status === 'In Progress' ? 'Active' : 'Planned'}
+          </span>
+          <strong>{project.title}</strong>
+          <span className="project-category">{project.category}</span>
+          <span className="project-tags" aria-label="Technologies">{project.technologies.map((tag) => <span key={tag}>{tag}</span>)}</span>
         </span>
-      </div>
-      <ProjectVisual project={project} />
-      <h3>{project.title}</h3>
-      <p className="project-description">{project.description}</p>
-      <ul className="project-tags" aria-label="Technologies">{project.technologies.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-      <div className="project-summary">
-        <div><span>THE PROBLEM</span><p>{project.problem}</p></div>
-        <div>
-          <span>{project.status === 'Completed' ? 'WHAT I BUILT' : project.status === 'In Progress' ? 'CURRENT WORK' : 'PLAN'}</span>
-          <p>{project.approach}</p>
-        </div>
-        <div><span>OUTCOME</span><p>{project.outcome}</p></div>
-      </div>
-      <details className="project-details">
-        <summary>More project details <ChevronDown size={15} /></summary>
-        <div className="project-detail-content">
+        <span className="project-summary-copy">
+          <span>{project.description}</span>
+          <span className="project-outcome"><b>OUTCOME</b>{project.outcome}</span>
+        </span>
+        <span className="project-arrow" aria-hidden="true"><ArrowRight size={22} /></span>
+      </summary>
+      <div className="project-expanded">
+        <ProjectVisual project={project} />
+        <div className="project-expanded-copy">
+          <div><h4>Problem</h4><p>{project.problem}</p></div>
+          <div><h4>{project.status === 'Completed' ? 'Build' : project.status === 'In Progress' ? 'Current work' : 'Plan'}</h4><p>{project.approach}</p></div>
           <div><h4>Hardware</h4><ul>{project.hardware.map((item) => <li key={item}>{item}</li>)}</ul></div>
           <div><h4>Software</h4><ul>{project.software.map((item) => <li key={item}>{item}</li>)}</ul></div>
           <div><h4>Challenges</h4><ul>{project.challenges.map((item) => <li key={item}>{item}</li>)}</ul></div>
-          <div><h4>Next steps</h4><p>{project.future}</p></div>
+          <div><h4>Next</h4><p>{project.future}</p></div>
+          {project.github && <a className="project-repo" href={project.github} target="_blank" rel="noreferrer"><Github size={15} /> Repository <ArrowUpRight size={13} /></a>}
         </div>
-      </details>
-      <div className="project-card-footer">
-        <span>{featured ? 'FEATURED · ' + project.status.toUpperCase() : project.status.toUpperCase()}</span>
-        {project.github && (
-          <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} GitHub repository`}>
-            <Github size={17} /> Repository <ArrowUpRight size={14} />
-          </a>
-        )}
       </div>
-    </article>
+    </details>
   )
 }
 
 function ProjectVisual({ project }: { project: Project }) {
   const captions: Record<string, string> = {
-    'nexus-6': 'Distributed room nodes · local dashboard',
-    gatex: 'Distance sensing · gate state · alerts',
-    'predictive-maintenance': 'Vibration sensing · signal analysis',
+    'nexus-6': 'Six-room monitoring · local dashboard',
+    gatex: 'Proximity · gate state · alerts',
     'smart-energy-monitor': 'Electrical sensing · measurement flow',
-    'stm32-oscilloscope': 'STM32 ADC · OLED waveform concept',
-    'sound-classifier': 'Microphone input · audio feature flow',
+    'stm32-oscilloscope': 'STM32 ADC · OLED waveform',
+    'smart-attendance': 'ESP32-CAM · Raspberry Pi · OpenCV',
+    'nexus-cloud': 'NEXUS · cloud extension',
+    'iot-server': 'IoT devices · server project',
+    'offline-theft-detection': 'Offline detection · project entry',
+    'smart-garbage': 'Embedded systems · project entry',
+    printerpro: 'Print workflow · Razorpay UPI',
+    'stm32-tinyml': 'Microcontroller · TinyML exploration',
   }
 
   return (
     <figure className={`project-visual project-visual-${project.id}`}>
-      <figcaption>{captions[project.id]} · illustrative, not to scale or live data</figcaption>
+      <figcaption>{captions[project.id] ?? `${project.category} · project overview`} · illustrative, not to scale or live data</figcaption>
       <div className="project-illustration" aria-hidden="true">
+        {!['nexus-6', 'gatex', 'smart-energy-monitor', 'stm32-oscilloscope'].includes(project.id) && (
+          <svg viewBox="0 0 600 180">
+            <path className="illustration-traces" d="M90 90h130m160 0h130M220 90v-34m160 34v34" />
+            <g className="illustration-device"><rect x="54" y="58" width="90" height="64" rx="3" /><rect x="456" y="58" width="90" height="64" rx="3" /></g>
+            <g className="illustration-board"><rect x="220" y="38" width="160" height="104" rx="4" /><rect x="272" y="65" width="56" height="50" rx="2" /></g>
+            <g className="illustration-detail"><circle cx="99" cy="90" r="8" /><circle cx="501" cy="90" r="8" /><circle cx="239" cy="57" r="3" /><circle cx="361" cy="123" r="3" /></g>
+          </svg>
+        )}
         {project.id === 'nexus-6' && (
           <svg viewBox="0 0 600 180">
             <g className="illustration-traces">
@@ -551,15 +420,6 @@ function ProjectVisual({ project }: { project: Project }) {
             <path className="illustration-accent" d="M102 135h22l15-13 15 13h28m242 0h29l15-13 15 13h9" />
           </svg>
         )}
-        {project.id === 'predictive-maintenance' && (
-          <svg viewBox="0 0 600 180">
-            <path className="illustration-traces" d="M159 110h56m166 0h61" />
-            <g className="illustration-device"><rect x="78" y="69" width="83" height="80" rx="4" /><circle cx="120" cy="109" r="22" /></g>
-            <g className="illustration-board"><rect x="215" y="57" width="167" height="94" rx="4" /><rect x="270" y="83" width="57" height="43" rx="2" /></g>
-            <path className="illustration-accent" d="M421 111h21l8-20 12 38 12-54 12 37 10-18h23" />
-            <g className="illustration-detail"><circle cx="119" cy="109" r="5" /><circle cx="235" cy="76" r="3" /><circle cx="362" cy="132" r="3" /></g>
-          </svg>
-        )}
         {project.id === 'smart-energy-monitor' && (
           <svg viewBox="0 0 600 180">
             <path className="illustration-traces" d="M147 91h57m83 0h50m83 0h35" />
@@ -578,53 +438,44 @@ function ProjectVisual({ project }: { project: Project }) {
             <g className="illustration-detail"><circle cx="247" cy="62" r="3" /><circle cx="349" cy="128" r="3" /><path d="M80 85h72v18h20" /></g>
           </svg>
         )}
-        {project.id === 'sound-classifier' && (
-          <svg viewBox="0 0 600 180">
-            <path className="illustration-traces" d="M172 93h55m132 0h59" />
-            <g className="illustration-device"><rect x="74" y="54" width="99" height="83" rx="5" /><circle cx="122" cy="96" r="20" /></g>
-            <path className="illustration-accent" d="M111 96q11-22 22 0t22 0m-65 0q-18-31-29 0t29 0" />
-            <g className="illustration-board"><rect x="224" y="50" width="139" height="87" rx="4" /><rect x="267" y="74" width="54" height="40" rx="2" /></g>
-            <g className="illustration-device"><rect x="418" y="56" width="114" height="75" rx="4" /><path d="M441 109l21-24 18 13 21-25 25 23" /></g>
-            <path className="illustration-traces" d="M363 93h55" />
-          </svg>
-        )}
       </div>
     </figure>
   )
 }
 
 function HeroArtwork() {
+  const [view, setView] = useState<'portrait' | 'campus' | 'hardware'>('portrait')
   const [sceneState, setSceneState] = useState<'loading' | 'ready' | 'fallback'>('loading')
   const setReady = useCallback(() => setSceneState('ready'), [])
   const setFallback = useCallback(() => setSceneState('fallback'), [])
 
   return (
-    <div
-      className="hero-art reveal"
-      data-scene-state={sceneState}
-      role="group"
-      aria-label="Interactive 3D form study of a blue STM32F103C8T6 Blue Pill development board. Component placement is illustrative, not an exact reference layout."
-    >
-      <div className="workbench-fallback" aria-hidden="true">
-        <div className="fallback-board fallback-blue-pill">
-          <span className="fallback-usb" />
-          <span className="fallback-pill-chip" />
-          <span className="fallback-crystal" />
-          <span className="fallback-reset" />
-          <span className="fallback-passive passive-one" />
-          <span className="fallback-passive passive-two" />
-          <span className="fallback-led" />
-          <span className="fallback-headers fallback-headers-left" />
-          <span className="fallback-headers fallback-headers-right" />
-        </div>
+    <div className="hero-art reveal" role="group" aria-label="Portrait and hardware studies">
+      <div className="art-switches" role="group" aria-label="Choose portrait or hardware view">
+        <button type="button" aria-pressed={view === 'portrait'} onClick={() => setView('portrait')}>Portrait</button>
+        <button type="button" aria-pressed={view === 'campus'} onClick={() => setView('campus')}>Campus</button>
+        <button type="button" aria-pressed={view === 'hardware'} onClick={() => setView('hardware')}>Hardware</button>
       </div>
-      <div className="hardware-scene">
-        <HardwareScene onReady={setReady} onUnavailable={setFallback} />
-      </div>
-      <span className="scene-caption">STM32F103C8T6 // HARDWARE STUDY</span>
-      <span className="scene-loading" role="status" aria-live="polite">
-        {sceneState === 'loading' ? 'Loading board visualization' : sceneState === 'fallback' ? 'Static board view · illustrative' : ''}
-      </span>
+      {view === 'portrait' && <img className="portrait-image" src={portraitPhoto} alt="Manish Pal wearing a dark blazer" fetchPriority="high" />}
+      {view === 'campus' && <img className="campus-image" src={campusPhoto} alt="Manish Pal standing on campus" />}
+      {view === 'hardware' && (
+        <>
+          <div className="workbench-fallback" aria-hidden="true">
+            <div className="fallback-board fallback-blue-pill">
+              <span className="fallback-usb" /><span className="fallback-pill-chip" />
+              <span className="fallback-crystal" /><span className="fallback-reset" />
+              <span className="fallback-passive passive-one" /><span className="fallback-passive passive-two" />
+              <span className="fallback-led" /><span className="fallback-headers fallback-headers-left" />
+              <span className="fallback-headers fallback-headers-right" />
+            </div>
+          </div>
+          <div className="hardware-scene"><HardwareScene onReady={setReady} onUnavailable={setFallback} /></div>
+          <span className="scene-loading" role="status" aria-live="polite">
+            {sceneState === 'loading' ? 'LOADING BOARD STUDY' : sceneState === 'fallback' ? 'STATIC BOARD VIEW' : ''}
+          </span>
+        </>
+      )}
+      <span className="scene-caption">{view === 'hardware' ? 'STM32F103C8T6 // HARDWARE STUDY' : view === 'campus' ? 'MANISH PAL // CAMPUS' : 'MANISH PAL // ECE STUDENT'}</span>
     </div>
   )
 }

@@ -2,21 +2,21 @@ import { useEffect, useRef } from 'react'
 import type * as THREE from 'three'
 
 const boardColors = {
-  pcb: 0x0f766e,
-  pcbSide: 0x234e4b,
-  trace: 0xb9f27c,
-  solderMask: 0x165f59,
-  chip: 0x163331,
-  chipEdge: 0x315855,
-  header: 0x163331,
-  pin: 0xb9f27c,
-  metal: 0xc9ded1,
-  metalDark: 0x54716b,
-  component: 0x315855,
-  cream: 0xf0fff0,
-  burgundy: 0x163331,
-  led: 0xb9f27c,
-  glass: 0x163331,
+  pcb: 0x65081f,
+  pcbSide: 0x3d0b17,
+  trace: 0xf3e4e7,
+  solderMask: 0x8a0f2b,
+  chip: 0x1a0a0e,
+  chipEdge: 0x5c3a42,
+  header: 0x1a0a0e,
+  pin: 0xe8d6da,
+  metal: 0xf8f2f4,
+  metalDark: 0x9a7a82,
+  component: 0x5c3a42,
+  cream: 0xffffff,
+  burgundy: 0x1a0a0e,
+  led: 0xf3e4e7,
+  glass: 0x1a0a0e,
 } as const
 
 type HardwareSceneProps = {
@@ -170,10 +170,10 @@ export default function HardwareScene({ onReady, onUnavailable }: HardwareSceneP
         const keyLight = new THREE.DirectionalLight(boardColors.cream, 2.9)
         keyLight.position.set(-3.5, 7, 5)
         scene.add(keyLight)
-        const fillLight = new THREE.DirectionalLight(0x9fe4d2, 1.65)
+        const fillLight = new THREE.DirectionalLight(0xf3e4e7, 1.65)
         fillLight.position.set(4, 3, 3)
         scene.add(fillLight)
-        const rimLight = new THREE.DirectionalLight(0xb9f27c, 2.1)
+        const rimLight = new THREE.DirectionalLight(0x8a0f2b, 2.1)
         rimLight.position.set(-4, 4, -4)
         scene.add(rimLight)
 

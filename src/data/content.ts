@@ -20,11 +20,9 @@ export type Project = {
 }
 
 export const navItems = [
-  { label: 'Home', id: 'home' },
-  { label: 'Projects', id: 'projects' },
+  { label: 'Work', id: 'projects' },
   { label: 'About', id: 'about' },
   { label: 'Skills', id: 'skills' },
-  { label: 'Experience', id: 'experience' },
   { label: 'Achievements', id: 'achievements' },
   { label: 'Contact', id: 'contact' },
 ]
@@ -33,52 +31,38 @@ export const socialLinks = {
   github: 'https://github.com/Mr-Manish-Pal',
   linkedin: 'https://www.linkedin.com/in/manish-pal-b34928438/',
   email: 'palmanish1463@gmail.com',
+  phone: '8439923487',
   resume: '/resume/Manish_Pal_Resume.pdf',
   resumeAvailable: true,
 }
 
 export const profile = {
   name: 'Manish Pal',
-  role: 'Aspiring Embedded Systems Engineer',
+  role: 'ECE Student · Embedded Systems & Firmware',
   location: 'Meerut, Uttar Pradesh, India',
   about:
-    'I’m studying Electronics and Communication Engineering in Meerut. Most of my learning happens at the bench: wiring sensors, writing firmware, checking what the circuit is actually doing, then fixing the parts that do not behave as expected.',
+    'I study Electronics and Communication Engineering at Dewan VS Group of Engineering & Technology in Meerut. I’m interested in embedded systems because the work connects code to real signals, components, and constraints.',
   aboutMore:
-    'Before college projects, I spent about three and a half years around television amplifiers, home-theatre systems, dish antenna setups, and board-level troubleshooting at a relative’s electronics shop. I’m now building on that with microcontrollers, connected devices, and small experiments in edge AI.',
+    'I have around three years of hands-on electronics repair experience, followed by a two-month embedded systems internship. I like tracing a fault from the board to the firmware and documenting what I can actually verify.',
   value:
-    'ECE student learning embedded systems by building, measuring, and debugging real hardware.',
+    'Hardware, firmware, and IoT work grounded in real boards and test benches.',
 }
 
 export const skills = [
   {
-    label: 'Programming & Firmware',
-    level: 'Working knowledge',
-    items: ['C', 'C++', 'Embedded C', 'Python fundamentals', 'Firmware debugging'],
+    label: 'Microcontrollers & boards',
+    level: 'HARDWARE',
+    items: ['ESP32', 'STM32', 'Arduino', 'Raspberry Pi Pico', 'Raspberry Pi 3 Model A+'],
   },
   {
-    label: 'Microcontrollers',
-    level: 'Hands-on',
-    items: ['ESP32', 'STM32F103C8T6', 'Arduino Uno', 'NodeMCU', 'Raspberry Pi Pico', 'Raspberry Pi 3 Model A+'],
+    label: 'Firmware & protocols',
+    level: 'EMBEDDED',
+    items: ['Embedded C', 'C++', 'GPIO', 'I²C', 'SPI', 'UART', 'Wi-Fi / IoT', 'RTOS concepts'],
   },
   {
-    label: 'Embedded Interfaces',
-    level: 'Applied',
-    items: ['GPIO', 'ADC', 'PWM', 'UART', 'I2C', 'SPI', 'Sensor interfacing', 'OLED / LCD integration'],
-  },
-  {
-    label: 'Electronics & Debugging',
-    level: 'Practical',
-    items: ['Circuit troubleshooting', 'PCB debugging', 'Multimeter-based testing', 'Oscilloscope fundamentals', 'Hardware and firmware integration'],
-  },
-  {
-    label: 'Development Tools',
-    level: 'Working knowledge',
-    items: ['VS Code', 'PlatformIO', 'Arduino IDE', 'STM32CubeMX', 'Git & GitHub', 'Linux / Fedora', 'KiCad'],
-  },
-  {
-    label: 'IoT & Edge AI Exploration',
-    level: 'Exploring',
-    items: ['TinyML', 'Edge AI', 'Digital Signal Processing', 'FFT', 'FreeRTOS concepts', 'IoT communication', 'HTTP APIs'],
+    label: 'Hardware, PCB & test',
+    level: 'BENCH',
+    items: ['PCB fault diagnosis', 'Circuit tracing', 'Soldering', 'Component replacement', 'Multimeter', 'Oscilloscope', 'KiCad'],
   },
 ]
 
@@ -87,226 +71,186 @@ export const projects: Project[] = [
     id: 'nexus-6',
     number: '01',
     title: 'NEXUS-6',
-    category: 'Room Monitoring Prototype',
+    category: 'Industrial monitoring network',
     description:
-      'A multi-node ESP32 monitoring prototype designed to collect room-level sensor information and present it through a local web dashboard.',
-    technologies: ['ESP32', 'ArduinoJson', 'HTTP API', 'Sensors', 'Local Dashboard'],
+      'Six ESP32 client nodes report room sensor data to a host and local dashboard. The system has been demonstrated.',
+    technologies: ['ESP32 × 6', 'Wi-Fi', 'Sensors', 'Local dashboard'],
     status: 'Completed',
     filters: ['IoT', 'Firmware'],
     problem:
-      'Monitor multiple rooms with shared sensor data and present meaningful status information in a simple local interface.',
+      'Bring sensor readings from six rooms into one place and show their status with low-latency updates.',
     approach:
-      'Built ESP32 host and client nodes to collect room sensor readings and serve them on a local dashboard with node-status indicators.',
-    hardware: ['ESP32 host and client nodes', 'Room monitoring sensors', 'Wi-Fi connectivity', 'Local dashboard hardware'],
-    software: ['C++ / Arduino', 'ArduinoJson', 'HTTP endpoints', 'Data presentation and room views'],
+      'Built six ESP32 client nodes, a host dashboard, and the Wi-Fi communication path between them.',
+    hardware: ['ESP32 client nodes', 'ESP32 host', 'Room sensors'],
+    software: ['Embedded C / C++', 'Wi-Fi communication', 'Local web dashboard'],
     challenges: [
-      'Coordinating multiple monitoring nodes and status reporting',
-      'Presenting sensor information clearly without overstating system capabilities',
+      'Coordinating multiple clients and keeping room status readable',
+      'Testing communication across the complete six-room setup',
     ],
-    future:
-      'The prototype remains a monitoring platform and is not presented as certified industrial safety equipment.',
+    future: 'Continue validation of response time and node behavior under different network conditions.',
     outcome:
-      'Reported as a first-place winner at the state-level Sewa Sankalp Innovation Challenge 2026.',
+      'Reported 10–50 ms response. Won 3rd place at Savishkar 2026 among about 2,000 teams and 1st prize at the state-level Sewa Sankalp Innovation Challenge 2026.',
   },
   {
-    id: 'gatex',
-    number: '02',
-    title: 'GateX',
-    category: 'Automatic Gate Prototype',
-    description:
-      'An automated gate prototype that combines distance sensing, visual feedback, and configurable audible alerts.',
-    technologies: ['ESP32', 'Ultrasonic Sensor', 'OLED', 'Buzzer', 'Automation'],
-    status: 'Completed',
-    filters: ['IoT', 'Firmware'],
-    problem:
-      'Create a compact gate-control prototype that demonstrates sensing, alerting, and state indication in a single workflow.',
-    approach:
-      'The prototype reads distance, changes the gate state, updates an OLED, and uses LEDs and a buzzer to show the current mode. A physical button disables the buzzer.',
-    hardware: ['Distance sensor', 'OLED display', 'Red LED', 'Green LED', 'Buzzer', 'Physical disable button'],
-    software: ['C++ / Arduino', 'Sensor logic', 'Display state logic', 'Alert control'],
-    challenges: [
-      'Balancing automation with a manual buzzer override',
-      'Keeping the state transitions simple and understandable',
-    ],
-    future:
-      'This remains a prototype for learning and demonstration rather than a production-grade access-control system.',
-    outcome:
-      'The prototype demonstrates distance-based gate control, state LED indication, and an audible alert workflow.',
+    id: 'printerpro', number: '02', title: 'PrinterPro', category: 'Print ordering',
+    description: 'A print-service project with an approximately 15-second print start and Razorpay UPI payment.',
+    technologies: ['Razorpay', 'UPI', 'Print workflow'], status: 'Completed', filters: ['IoT'],
+    problem: 'Make it quicker to start a print job and handle payment through UPI.',
+    approach: 'Built the PrinterPro flow around print requests and Razorpay UPI payment.',
+    hardware: ['Printer'], software: ['Print service', 'Razorpay UPI'],
+    challenges: ['Keeping the payment and print-start steps clear'],
+    future: 'Add a public demonstration link when one is available.',
+    outcome: 'Print start is approximately 15 seconds; Razorpay UPI is supported.',
   },
   {
-    id: 'predictive-maintenance',
-    number: '03',
-    title: 'TinyML Predictive Maintenance System',
-    category: 'Edge AI / Sensing',
-    description:
-      'A low-cost edge-monitoring project investigating vibration sensing, signal processing, and on-device anomaly detection for rotating systems.',
-    technologies: ['ESP32', 'MPU6050', 'TinyML', 'FFT', 'FreeRTOS'],
-    status: 'In Progress',
-    filters: ['Firmware', 'Edge AI'],
-    problem:
-      'Extract meaningful vibration information close to a machine without depending on every sample being sent to the cloud.',
-    approach:
-      'I’m working through vibration capture over I2C and the signal-processing steps needed before testing whether a compact on-device classifier is practical.',
-    hardware: ['ESP32 DevKit', 'MPU6050', 'OLED', 'Buzzer'],
-    software: ['C / C++', 'I2C', 'DSP', 'FFT', 'TinyML exploration'],
-    challenges: [
-      'Collecting representative vibration data',
-      'Balancing model size with useful signal quality',
-    ],
-    future:
-      'A future revision may add a Raspberry Pi dashboard and MQTT telemetry once the signal pipeline is validated.',
-    outcome:
-      'The system is an active development project focused on data collection, signal analysis, and model feasibility studies.',
+    id: 'smart-energy-monitor', number: '03', title: 'Smart Energy Monitor', category: 'Energy monitoring',
+    description: 'An individual monitoring system covering voltage, current, power, frequency, and energy units on a 240 V AC supply.',
+    technologies: ['ESP32', '240 V AC', 'Energy sensing', 'Dashboard'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    problem: 'Bring electrical measurements and usage information into a single monitoring experience.',
+    approach: 'Built an energy monitor with display, phone dashboard, website, alerts, remote controls, usage summaries, and next-month bill estimates.',
+    hardware: ['ESP32', 'Voltage and current sensing', 'Display'], software: ['Embedded C / C++', 'Measurement display', 'Dashboard'],
+    challenges: ['Validating measurements and maintaining safe mains-side boundaries'],
+    future: 'Publish measurement validation details and a demonstration when available.',
+    outcome: 'Won at Technophilia for the smart energy monitoring project.',
   },
   {
-    id: 'smart-energy-monitor',
-    number: '04',
-    title: 'Smart Energy Monitor',
-    category: 'Instrumentation / IoT',
-    description:
-      'An ESP32-based power-monitoring project that tracks electrical measurements and surfaces them through a connected dashboard.',
-    technologies: ['ESP32', 'ACS712', 'ZMPT101B', 'Wi-Fi', 'Blynk'],
-    status: 'In Progress',
-    filters: ['IoT', 'Firmware'],
-    problem:
-      'Observe energy-use trends close to the source so that voltage, current, and overall behavior can be reasoned about in real time.',
-    approach:
-      'The current build reads the voltage and current sensor outputs with the ESP32 ADC and sends estimated measurements to a dashboard. Calibration is still in progress.',
-    hardware: ['ESP32', 'ZMPT101B', 'ACS712', 'LCD or display module', 'Optional relay'],
-    software: ['C / C++', 'ADC', 'Power estimation', 'Wi-Fi', 'Dashboard integration'],
-    challenges: [
-      'Calibrating sensor readings against a trusted reference',
-      'Maintaining safe measurement boundaries for mains-side electrical work',
-    ],
-    future:
-      'The next steps involve deeper calibration, measurement validation, and a more complete energy dashboard.',
-    outcome:
-      'The monitoring objective is established and the system is actively being improved for practical measurement reliability.',
-    github: 'https://github.com/Mr-Manish-Pal/smart-energy-monitor',
+    id: 'smart-attendance', number: '04', title: 'Smart Attendance System', category: 'Computer vision / IoT',
+    description: 'A working attendance prototype combining an ESP32-CAM, Raspberry Pi, and OpenCV.',
+    technologies: ['ESP32-CAM', 'Raspberry Pi', 'OpenCV'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    problem: 'Prototype an attendance workflow using a camera and local computer vision.',
+    approach: 'Developed a working prototype around ESP32-CAM capture and Raspberry Pi processing with OpenCV.',
+    hardware: ['ESP32-CAM', 'Raspberry Pi'], software: ['OpenCV', 'Image processing'],
+    challenges: ['Connecting capture and processing in a usable prototype'],
+    future: 'Document recognition and deployment limits before describing it as a production system.',
+    outcome: 'Working prototype; not presented as a production deployment.',
   },
   {
-    id: 'stm32-oscilloscope',
-    number: '05',
-    title: 'STM32 Oscilloscope Development',
-    category: 'Embedded Instrumentation',
-    description:
-      'A learning-focused STM32 project exploring ADC sampling, waveform buffering, and display-driven signal visualization.',
-    technologies: ['STM32F103C8T6', 'ADC', 'OLED', 'Firmware'],
-    status: 'Planned',
-    filters: ['Firmware'],
-    problem:
-      'Build a practical understanding of how a waveform display system works without depending on a commercial instrument for every observation.',
-    approach:
-      'The plan is to configure ADC sampling, buffer readings, and draw a waveform on an OLED. This work has not started yet.',
-    hardware: ['STM32F103C8T6', '0.96-inch 128x64 OLED', 'Signal probe setup'],
-    software: ['C / C++', 'ADC configuration', 'Timing logic', 'Display rendering'],
-    challenges: [
-      'Choosing an appropriate sampling strategy',
-      'Avoiding unsupported claims about measurement accuracy or bandwidth',
-    ],
-    future:
-      'The project will be reported as a planned milestone until actual signal validation and timing measurements are completed.',
-    outcome:
-      'The concept is defined but remains under development and should not be presented as a fully verified oscilloscope.',
+    id: 'smart-garbage', number: '05', title: 'Smart Garbage Management System', category: 'IoT concept',
+    description: 'A project entry for a smart garbage management system; implementation details are still being documented.',
+    technologies: ['IoT', 'Embedded systems'], status: 'Planned', filters: ['IoT', 'Firmware'],
+    problem: 'Explore an embedded approach to garbage management.',
+    approach: 'Project scope and prototype details are being collected.',
+    hardware: ['To be documented'], software: ['To be documented'],
+    challenges: ['Confirming the actual prototype scope and components'],
+    future: 'Add verified hardware, firmware, and results when available.',
+    outcome: 'Details not yet documented.',
   },
   {
-    id: 'sound-classifier',
-    number: '06',
-    title: 'ESP32 TinyML Sound Classifier',
-    category: 'Edge AI / Audio',
-    description:
-      'A compact embedded audio-classification project using microphone input, signal processing, and lightweight on-device inference ideas.',
-    technologies: ['ESP32', 'INMP441', 'TinyML', 'Audio processing'],
-    status: 'In Progress',
-    filters: ['Firmware', 'Edge AI'],
-    problem:
-      'Explore how embedded audio data can be represented and classified locally with limited compute and memory.',
-    approach:
-      'I’m exploring microphone capture and compact audio features, then I’ll check whether an inference model can fit and run reliably on the ESP32.',
-    hardware: ['ESP32', 'INMP441 microphone', 'Display / output module'],
-    software: ['C / C++', 'Signal processing', 'Feature extraction', 'TinyML experimentation'],
-    challenges: [
-      'Designing a small but representative feature pipeline',
-      'Keeping expectations realistic when the model is still under development',
-    ],
-    future:
-      'The project remains an exploratory embedded-AI build until a validated dataset and inference workflow are established.',
-    outcome:
-      'The project is a development effort centered on audio processing and TinyML feasibility rather than a finished deployed classifier.',
+    id: 'nexus-cloud', number: '06', title: 'NEXUS Cloud', category: 'Connected monitoring',
+    description: 'An in-progress cloud extension of the NEXUS monitoring work.',
+    technologies: ['ESP32', 'IoT', 'Cloud'], status: 'In Progress', filters: ['IoT', 'Firmware'],
+    problem: 'Extend monitoring beyond the local dashboard.',
+    approach: 'Cloud integration is in progress; implementation and service details are not yet published.',
+    hardware: ['ESP32 nodes'], software: ['Cloud connectivity'],
+    challenges: ['Reliable device-to-cloud communication'],
+    future: 'Document the service, data flow, and validation results as the work develops.',
+    outcome: 'In progress.',
   },
-]
-
-export const researchTopics = [
-  ['Embedded Systems', 'Reliable hardware and firmware boundaries for practical devices.', 'Research'],
-  ['Edge AI / TinyML', 'Small models, local inference, and signal-aware embedded intelligence.', 'In Progress'],
-  ['Hardware Security', 'Understanding how physical systems shape security assumptions.', 'Research'],
-  ['Digital Signal Processing', 'Feature extraction, frequency-domain analysis, and practical signal interpretation.', 'In Progress'],
-  ['Low-Power Computing', 'Efficient architectures for devices constrained by power and thermal budgets.', 'In Progress'],
-  ['IoT & Connected Systems', 'Reliable sensing, communication, and local dashboards for practical devices.', 'Research'],
+  {
+    id: 'iot-server', number: '07', title: 'IoT Server', category: 'Connected systems',
+    description: 'An IoT server project recognized with first prize at district level.',
+    technologies: ['IoT', 'Server'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    problem: 'Connect IoT devices to a server-side system.',
+    approach: 'Developed an IoT server project; the specific architecture is not yet documented here.',
+    hardware: ['IoT devices'], software: ['IoT server'],
+    challenges: ['Public implementation details are limited'],
+    future: 'Add a verified architecture summary and repository if available.',
+    outcome: 'First prize at district level, as reported.',
+  },
+  {
+    id: 'offline-theft-detection', number: '08', title: 'Offline Theft Detection System', category: 'Embedded security',
+    description: 'An offline theft-detection project entry; the prototype and component details are not yet documented.',
+    technologies: ['Embedded systems', 'Offline detection'], status: 'Planned', filters: ['Firmware'],
+    problem: 'Explore theft detection that can operate without a network connection.',
+    approach: 'Project scope and implementation details are being confirmed.',
+    hardware: ['To be documented'], software: ['To be documented'],
+    challenges: ['Confirming sensing method and detection behavior'],
+    future: 'Add verified components and test results when available.',
+    outcome: 'Details not yet documented.',
+  },
+  {
+    id: 'gatex', number: '09', title: 'GateX', category: 'Proximity-based gate',
+    description: 'An ESP32 gate-automation prototype with proximity behavior, OLED feedback, and audible and visual indicators.',
+    technologies: ['ESP32', 'Ultrasonic sensor', 'OLED', 'Buzzer'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    problem: 'Prototype proximity-based open/close behavior with a clear status display.',
+    approach: 'Built and demonstrated the gate prototype with OLED status, buzzer mute control, and red/green indicators.',
+    hardware: ['ESP32', 'Distance sensor', 'OLED', 'Buzzer', 'Status LEDs', 'Mute button'],
+    software: ['Embedded C / C++', 'Sensor logic', 'Display and alert control'],
+    challenges: ['Balancing automatic behavior with a manual mute control'],
+    future: 'Further productization and public documentation.',
+    outcome: 'Demonstrated prototype.',
+  },
+  {
+    id: 'stm32-oscilloscope', number: '10', title: 'STM32 Oscilloscope', category: 'Embedded instrumentation',
+    description: 'An STM32 oscilloscope prototype; final measurement specifications are not yet documented.',
+    technologies: ['STM32', 'ADC', 'OLED'], status: 'Completed', filters: ['Firmware'],
+    problem: 'Build an embedded waveform display around STM32 sampling.',
+    approach: 'Developed an STM32-based oscilloscope prototype.',
+    hardware: ['STM32', 'OLED'], software: ['Embedded C', 'ADC sampling', 'Waveform display'],
+    challenges: ['Final measurement specifications have not been published'],
+    future: 'Document validated sampling rate, input limits, and measurement results.',
+    outcome: 'Prototype developed; measurement specifications not yet documented.',
+  },
+  {
+    id: 'stm32-tinyml', number: '11', title: 'STM32 TinyML Classifier', category: 'Embedded ML',
+    description: 'A TinyML classifier exploration at the initial development stage.',
+    technologies: ['STM32', 'TinyML'], status: 'In Progress', filters: ['Firmware', 'Edge AI'],
+    problem: 'Explore running a compact classifier on a microcontroller.',
+    approach: 'Initial development is underway; no finished implementation is claimed.',
+    hardware: ['STM32'], software: ['Embedded C', 'TinyML exploration'],
+    challenges: ['Model and dataset details are not yet documented'],
+    future: 'Record the dataset, model, memory use, and validation results after implementation.',
+    outcome: 'Initial development stage.',
+  },
 ]
 
 export const experience = [
   {
-    title: 'Practical Electronics Experience',
-    date: 'Hands-on electronics exposure',
-    duration: '~ 3.5 years',
+    title: 'Electronics Technician · Freelance',
+    date: 'Ongoing',
+    duration: '3 years',
     description:
-      'Approximately 3.5 years of hands-on electronics experience working on television amplifiers, home-theatre systems, dish antenna systems, PCB debugging, and component-level troubleshooting through a relative’s electronics shop.',
+      'PCB fault diagnosis, circuit tracing, soldering, component replacement, and power-supply troubleshooting.',
+  },
+  {
+    title: 'Embedded Systems Development Intern',
+    date: 'Dewan VS Group of Engineering & Technology',
+    duration: '2 months',
+    description: 'Built two embedded-system projects and worked across more than five microcontroller platforms.',
   },
 ]
 
 export const education = {
-  degree: 'B.Tech',
-  field: 'Electronics & Communication Engineering',
+  degree: 'B.Tech ECE',
+  field: '2025–2029 · AKTU',
   institution: 'Dewan VS Group of Engineering & Technology',
   location: 'Meerut, Uttar Pradesh, India',
 }
 
 export const certifications = [
   'Basic Computer Certificate',
-  'Technofilia / TechnoFliia Certificate',
-  'State-level innovation challenge recognition (NEXUS-6)',
+  'Embedded Systems Development internship certificate',
+  'Volunteering, coordination, and technical workshop certificates',
 ]
 
 export const achievements = [
   {
-    title: 'NEXUS-6 recognition',
-    detail:
-      'Reported as a first-place winner at the state-level Sewa Sankalp Innovation Challenge 2026.',
+    title: 'IEEE conference paper',
+    detail: '“Sustainable Digital Development in the Vision of General User Security.”',
   },
   {
-    title: 'Hands-on embedded prototyping',
-    detail:
-      'Built and iterated on multiple microcontroller-based projects, including monitoring systems, gate control, and sensing prototypes.',
+    title: 'NEXUS-6 · Savishkar 2026',
+    detail: '3rd place among approximately 2,000 teams, as reported.',
   },
   {
-    title: 'Technophilia 2K26 participation',
-    detail:
-      'Participated in the Technophilia 2K26 technical event.',
+    title: 'NEXUS-6 · Sewa Sankalp 2026',
+    detail: '1st prize at state level, as reported.',
   },
+  { title: 'IoT Server', detail: '1st prize at district level, as reported.' },
+  { title: 'Smart Energy Monitor · Technophilia', detail: 'Winning project, as reported.' },
 ]
 
-export const workshop = {
-  title: 'Hands-on Embedded Systems Workshop: From Microcontroller to Real-World Project',
-  mentor: 'Mentor: Manish Pal',
-  studentCoordinator: 'Student Coordinator: Bholaxmi Sharma',
-  facultyCoordinator: 'Faculty Coordinator: Pratibha Sukhroop Kaur',
-  venue: 'Venue: Drone Lab',
-  schedule: 'Date and event status are awaiting confirmation.',
-  audience: 'Intended audience: second- and third-year ECE, EE, and CS students',
-  topics: ['Arduino', 'NodeMCU', 'ESP32', 'STM32', 'Raspberry Pi Pico', 'Raspberry Pi', 'C fundamentals', 'Sensor interfacing', 'Practical project development'],
-}
-
-export const workflowStages = [
-  'Requirements and problem definition',
-  'Microcontroller and component selection',
-  'Hardware and power planning',
-  'Firmware development',
-  'Peripheral and sensor integration',
-  'Debugging and testing',
-  'Documentation and iteration',
+export const workshops = [
+  'College embedded systems workshop · organizer, mentor, and trainer; supported by an IEEE Student Chapter and college club.',
+  'Embedded systems workshop at Shobhit University.',
 ]
-
-export const contact = {
-  formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '',
-}

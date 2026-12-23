@@ -1,12 +1,12 @@
 {
-  "name": "Manish Pal — Embedded Systems Portfolio",
+  "name": "Manish Pal — Embedded Hardware & Firmware",
   "short_name": "Manish Pal",
-  "description": "Manish Pal's embedded systems projects, firmware work, and engineering portfolio.",
+  "description": "Manish Pal's embedded hardware, firmware, IoT projects, and engineering portfolio.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F5F2EB",
-  "theme_color": "#F5F2EB",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/icon-192.png",
