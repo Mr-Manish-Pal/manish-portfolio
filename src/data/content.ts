@@ -96,7 +96,7 @@ export const projects: Project[] = [
     problem:
       'Monitor multiple rooms with shared sensor data and present meaningful status information in a simple local interface.',
     approach:
-      'Use distributed ESP32 nodes to collect environmental and machine-related signals, then serve room data through a local web dashboard with online-status indicators.',
+      'Built ESP32 host and client nodes to collect room sensor readings and serve them on a local dashboard with node-status indicators.',
     hardware: ['ESP32 host and client nodes', 'Room monitoring sensors', 'Wi-Fi connectivity', 'Local dashboard hardware'],
     software: ['C++ / Arduino', 'ArduinoJson', 'HTTP endpoints', 'Data presentation and room views'],
     challenges: [
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     problem:
       'Create a compact gate-control prototype that demonstrates sensing, alerting, and state indication in a single workflow.',
     approach:
-      'Measure the target distance, toggle the gate state based on logic, update the OLED display, and drive LED and buzzer alerts according to the operating mode.',
+      'The prototype reads distance, changes the gate state, updates an OLED, and uses LEDs and a buzzer to show the current mode. A physical button disables the buzzer.',
     hardware: ['Distance sensor', 'OLED display', 'Red LED', 'Green LED', 'Buzzer', 'Physical disable button'],
     software: ['C++ / Arduino', 'Sensor logic', 'Display state logic', 'Alert control'],
     challenges: [
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     problem:
       'Extract meaningful vibration information close to a machine without depending on every sample being sent to the cloud.',
     approach:
-      'Collect vibration data over I2C, apply signal processing and feature extraction, then evaluate whether a compact on-device classifier is feasible.',
+      'I’m working through vibration capture over I2C and the signal-processing steps needed before testing whether a compact on-device classifier is practical.',
     hardware: ['ESP32 DevKit', 'MPU6050', 'OLED', 'Buzzer'],
     software: ['C / C++', 'I2C', 'DSP', 'FFT', 'TinyML exploration'],
     challenges: [
@@ -171,7 +171,7 @@ export const projects: Project[] = [
     problem:
       'Observe energy-use trends close to the source so that voltage, current, and overall behavior can be reasoned about in real time.',
     approach:
-      'Read analog sensor data, estimate electrical quantities in firmware, and present the output through a local or Blynk dashboard with calibration in mind.',
+      'The current build reads the voltage and current sensor outputs with the ESP32 ADC and sends estimated measurements to a dashboard. Calibration is still in progress.',
     hardware: ['ESP32', 'ZMPT101B', 'ACS712', 'LCD or display module', 'Optional relay'],
     software: ['C / C++', 'ADC', 'Power estimation', 'Wi-Fi', 'Dashboard integration'],
     challenges: [
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     problem:
       'Build a practical understanding of how a waveform display system works without depending on a commercial instrument for every observation.',
     approach:
-      'Define the sampling pipeline, buffer incoming data, and render a waveform view on a display while keeping timing and acquisition logic transparent.',
+      'The plan is to configure ADC sampling, buffer readings, and draw a waveform on an OLED. This work has not started yet.',
     hardware: ['STM32F103C8T6', '0.96-inch 128x64 OLED', 'Signal probe setup'],
     software: ['C / C++', 'ADC configuration', 'Timing logic', 'Display rendering'],
     challenges: [
@@ -222,7 +222,7 @@ export const projects: Project[] = [
     problem:
       'Explore how embedded audio data can be represented and classified locally with limited compute and memory.',
     approach:
-      'Capture audio samples, prepare compact features, and evaluate whether a lightweight inference workflow can operate reliably on microcontroller hardware.',
+      'I’m exploring microphone capture and compact audio features, then I’ll check whether an inference model can fit and run reliably on the ESP32.',
     hardware: ['ESP32', 'INMP441 microphone', 'Display / output module'],
     software: ['C / C++', 'Signal processing', 'Feature extraction', 'TinyML experimentation'],
     challenges: [

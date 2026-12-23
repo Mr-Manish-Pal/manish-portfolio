@@ -491,7 +491,10 @@ function ProjectCard({ project, featured, index }: { project: Project; featured:
       <ul className="project-tags" aria-label="Technologies">{project.technologies.map((tag) => <li key={tag}>{tag}</li>)}</ul>
       <div className="project-summary">
         <div><span>THE PROBLEM</span><p>{project.problem}</p></div>
-        <div><span>CURRENT APPROACH</span><p>{project.approach}</p></div>
+        <div>
+          <span>{project.status === 'Completed' ? 'WHAT I BUILT' : project.status === 'In Progress' ? 'CURRENT WORK' : 'PLAN'}</span>
+          <p>{project.approach}</p>
+        </div>
         <div><span>OUTCOME</span><p>{project.outcome}</p></div>
       </div>
       <details className="project-details">
