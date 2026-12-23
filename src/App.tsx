@@ -27,11 +27,17 @@ import {
   type Project,
   type ProjectFilter,
 } from './data/content'
-import HardwareScene from './HardwareScene'
+import HardwareScene from './components/HardwareScene'
 import './App.css'
 
-const roles = ['Embedded Systems Engineer', 'Firmware Developer', 'Hardware + Firmware Builder']
 const projectFilters: ProjectFilter[] = ['IoT', 'Firmware', 'Edge AI']
+const primaryNav = [
+  { label: 'Work', id: 'projects' },
+  { label: 'About', id: 'about' },
+  { label: 'Stack', id: 'skills' },
+  { label: 'Proof', id: 'achievements' },
+  { label: 'Contact', id: 'contact' },
+]
 
 function SectionHeading({
   id,
@@ -58,7 +64,6 @@ function SectionHeading({
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
-  const [roleIndex, setRoleIndex] = useState(0)
   const [projectFilter, setProjectFilter] = useState<ProjectFilter | 'All'>('All')
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [formMessage, setFormMessage] = useState('')
@@ -120,14 +125,6 @@ function App() {
       observer.observe(section)
     })
     return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const interval = window.setInterval(() => {
-      setRoleIndex((current) => (current + 1) % roles.length)
-    }, 3000)
-    return () => window.clearInterval(interval)
   }, [])
 
   const visibleProjects =
@@ -202,7 +199,7 @@ function App() {
             className={`navigation${menuOpen ? ' is-open' : ''}`}
             aria-label="Main navigation"
           >
-            {navItems.map((item) => (
+            {primaryNav.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
@@ -226,17 +223,13 @@ function App() {
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero-inner">
             <div className="hero-copy">
-              <p className="hero-kicker"><span className="availability-dot" /> ELECTRONICS &amp; COMMUNICATION ENGINEERING <span className="kicker-divider">/</span> MEERUT, INDIA</p>
-              <h1 id="hero-title">Manish <em>Pal</em></h1>
-              <p className="hero-role" aria-label={`${roleIndex === 0 ? 'Aspiring ' : ''}${roles[roleIndex]}`}>
-                {roleIndex === 0 && <span className="role-prefix">Aspiring</span>}
-                <span className="role-rotator" key={roles[roleIndex]}>{roles[roleIndex]}</span>
-              </p>
-              <p className="hero-tagline">Hardware + Firmware + Real-World Impact</p>
-              <p className="hero-description">{profile.value}</p>
+              <p className="hero-kicker"><span className="availability-dot" /> AVAILABLE <span className="kicker-divider">·</span> EMBEDDED &amp; IOT</p>
+              <h1 id="hero-title">Manish <span>Pal</span></h1>
+              <p className="hero-tagline">Hardware + firmware builds that survive real benches.</p>
+              <p className="hero-description">ECE student in Meerut, India. I build with microcontrollers, sensors, and the occasional stubborn circuit.</p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#projects">Explore Projects <ArrowRight size={17} /></a>
-                <a className="button button-secondary" href={socialLinks.github} target="_blank" rel="noreferrer">GitHub Profile <ExternalLink size={15} /></a>
+                <a className="button button-primary" href="#projects">Explore Builds <ArrowRight size={17} /></a>
+                <a className="button button-secondary" href={socialLinks.resume} download>Resume <ArrowUpRight size={15} /></a>
               </div>
               <div className="social-row" aria-label="Social profiles">
                 <a className="social-link" href={socialLinks.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">
@@ -481,8 +474,8 @@ function ProjectCard({ project, featured, index }: { project: Project; featured:
     <article className={`project-card reveal${featured ? ' featured-project' : ''}`} style={{ '--card-index': index } as CSSProperties}>
       <div className="project-card-meta">
         <span className="project-number">{project.number} <span>/ {project.category}</span></span>
-        <span className={`project-status status-${project.status.toLowerCase().replaceAll(' ', '-')}`}>
-          <span />{project.status}
+      <span className={`project-status status-${project.status.toLowerCase().replaceAll(' ', '-')}`}>
+          <span />{project.status === 'Completed' ? 'Shipped' : project.status === 'In Progress' ? 'Active' : 'Planned'}
         </span>
       </div>
       <ProjectVisual project={project} />
@@ -628,7 +621,7 @@ function HeroArtwork() {
       <div className="hardware-scene">
         <HardwareScene onReady={setReady} onUnavailable={setFallback} />
       </div>
-      <span className="scene-caption">STM32F103C8T6 · STYLIZED BLUE PILL FORM STUDY</span>
+      <span className="scene-caption">STM32F103C8T6 // HARDWARE STUDY</span>
       <span className="scene-loading" role="status" aria-live="polite">
         {sceneState === 'loading' ? 'Loading board visualization' : sceneState === 'fallback' ? 'Static board view · illustrative' : ''}
       </span>

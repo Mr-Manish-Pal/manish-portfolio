@@ -2,21 +2,21 @@ import { useEffect, useRef } from 'react'
 import type * as THREE from 'three'
 
 const boardColors = {
-  pcb: 0x1e65a2,
-  pcbSide: 0x123e68,
-  trace: 0x72afd6,
-  solderMask: 0x164c80,
-  chip: 0x111418,
-  chipEdge: 0x242a2e,
-  header: 0x15191d,
-  pin: 0xd3b981,
-  metal: 0xb9c3c9,
-  metalDark: 0x65727a,
-  component: 0x22282d,
-  cream: 0xf5f2eb,
-  burgundy: 0x32131f,
-  led: 0x9e413a,
-  glass: 0x182733,
+  pcb: 0x0f766e,
+  pcbSide: 0x234e4b,
+  trace: 0xb9f27c,
+  solderMask: 0x165f59,
+  chip: 0x163331,
+  chipEdge: 0x315855,
+  header: 0x163331,
+  pin: 0xb9f27c,
+  metal: 0xc9ded1,
+  metalDark: 0x54716b,
+  component: 0x315855,
+  cream: 0xf0fff0,
+  burgundy: 0x163331,
+  led: 0xb9f27c,
+  glass: 0x163331,
 } as const
 
 type HardwareSceneProps = {
@@ -163,17 +163,17 @@ export default function HardwareScene({ onReady, onUnavailable }: HardwareSceneP
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobilePreference.matches ? 1 : 1.5))
         renderer.outputColorSpace = THREE.SRGBColorSpace
         renderer.toneMapping = THREE.ACESFilmicToneMapping
-        renderer.toneMappingExposure = 1.1
+        renderer.toneMappingExposure = 1.18
         renderer.setClearColor(0x000000, 0)
 
         scene.add(new THREE.HemisphereLight(boardColors.cream, boardColors.burgundy, 2.15))
-        const keyLight = new THREE.DirectionalLight(boardColors.cream, 2.7)
+        const keyLight = new THREE.DirectionalLight(boardColors.cream, 2.9)
         keyLight.position.set(-3.5, 7, 5)
         scene.add(keyLight)
-        const fillLight = new THREE.DirectionalLight(0xd7e3eb, 1.35)
+        const fillLight = new THREE.DirectionalLight(0x9fe4d2, 1.65)
         fillLight.position.set(4, 3, 3)
         scene.add(fillLight)
-        const rimLight = new THREE.DirectionalLight(0xe6c9bb, 1.3)
+        const rimLight = new THREE.DirectionalLight(0xb9f27c, 2.1)
         rimLight.position.set(-4, 4, -4)
         scene.add(rimLight)
 
