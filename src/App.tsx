@@ -257,7 +257,7 @@ function App() {
 
         <section className="content-section about-section" id="about" aria-labelledby="about-title">
           <div className="section-container">
-            <SectionHeading id="about-title" index="01" eyebrow="A little about me" title="Curious by nature. Practical by design." description="I enjoy turning a circuit, a sensor, and a clear problem into something useful." />
+            <SectionHeading id="about-title" index="01" eyebrow="A little about me" title="I learn by tracing the fault." description="Most of my best lessons have started with a circuit that did not behave the way I expected." />
             <div className="about-layout">
               <div className="about-copy reveal">
                 <p>{profile.about}</p>
@@ -267,6 +267,7 @@ function App() {
               <aside className="about-facts reveal" aria-label="Profile details">
                 <div className="fact-row"><span>Currently</span><strong>{profile.role}</strong></div>
                 <div className="fact-row"><span>Focus</span><strong>Embedded systems &amp; firmware</strong></div>
+                <div className="fact-row"><span>Currently learning</span><strong>Signal processing &amp; measurement calibration</strong></div>
                 <div className="fact-row"><span>Location</span><strong>{profile.location}</strong></div>
                 <div className="fact-row"><span>Hands-on experience</span><strong>~ 3.5 years in electronics</strong></div>
               </aside>

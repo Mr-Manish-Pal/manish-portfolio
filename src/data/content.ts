@@ -42,11 +42,11 @@ export const profile = {
   role: 'Aspiring Embedded Systems Engineer',
   location: 'Meerut, Uttar Pradesh, India',
   about:
-    'I’m a B.Tech Electronics & Communication Engineering student focused on practical hardware and firmware systems. My work revolves around microcontrollers, sensors, debugging, and turning real-world problems into working prototypes.',
+    'I’m studying Electronics and Communication Engineering in Meerut. Most of my learning happens at the bench: wiring sensors, writing firmware, checking what the circuit is actually doing, then fixing the parts that do not behave as expected.',
   aboutMore:
-    'I have hands-on experience with electronics troubleshooting, PCB-level diagnosis, and microcontroller-based project development. I am particularly interested in embedded systems, IoT, TinyML, and intelligent edge devices that connect sensing, control, and communication.',
+    'Before college projects, I spent about three and a half years around television amplifiers, home-theatre systems, dish antenna setups, and board-level troubleshooting at a relative’s electronics shop. I’m now building on that with microcontrollers, connected devices, and small experiments in edge AI.',
   value:
-    'I build practical embedded systems by combining microcontrollers, electronics, firmware, and connected hardware.',
+    'ECE student learning embedded systems by building, measuring, and debugging real hardware.',
 }
 
 export const skills = [
