@@ -20,7 +20,7 @@ export type Project = {
 }
 
 export const navItems = [
-  { label: 'Work', id: 'projects' },
+  { label: 'Work', id: 'work' },
   { label: 'About', id: 'about' },
   { label: 'Skills', id: 'skills' },
   { label: 'Achievements', id: 'achievements' },
