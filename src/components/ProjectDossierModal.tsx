@@ -24,20 +24,19 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
       role="dialog"
       aria-modal="true"
       aria-labelledby="dossier-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#120D0E]/85 p-4 sm:p-6 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#260D14]/45 p-4 sm:p-6 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-[#8C1D2B] bg-[#120D0E] text-[#EFE6DC] shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#9B2442]/25 bg-[#FCF7F8] text-[#260D14] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#2E1D1B] bg-[#231615] px-5 py-4 sm:px-7">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#9B2442]/15 bg-[#FCF7F8]/90 px-6 py-4 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-sm font-semibold text-[#C97A4B] tabular-nums">
+            <span className="font-mono text-xs font-semibold text-[#9B2442] tabular-nums">
               DOSSIER // {project.number}
             </span>
-            <span className="border border-[#8C1D2B] bg-[#5E121C]/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+            <span className="rounded-full bg-[#EFE0E5] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9B2442]">
               {project.status}
             </span>
           </div>
@@ -45,67 +44,66 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
             type="button"
             onClick={onClose}
             aria-label="Close project dossier"
-            className="stamp-btn border border-[#2E1D1B] bg-[#120D0E] p-1.5 text-[#C8B8AA] hover:border-[#C97A4B] hover:text-[#EFE6DC]"
+            className="gloss-btn rounded-full border border-[#9B2442]/20 bg-[#F7ECEF] p-1.5 text-[#5A313D] hover:text-[#260D14]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="space-y-6 p-5 sm:p-7">
+        <div className="space-y-6 p-6 sm:p-8">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C97A4B]">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9B2442]">
               {project.category}
             </p>
-            <h2 id="dossier-title" className="mt-1 font-display text-3xl sm:text-4xl font-bold text-[#EFE6DC]">
+            <h2 id="dossier-title" className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-[#260D14]">
               {project.title}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#C8B8AA]">
+            <p className="mt-3 text-base leading-relaxed text-[#5A313D]">
               {project.description}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="border border-[#2E1D1B] bg-[#231615]/60 p-4">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C97A4B]">
+            <div className="rounded-2xl border border-[#9B2442]/15 bg-[#F7ECEF] p-4">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9B2442]">
                 <Wrench className="h-3.5 w-3.5" />
                 PROBLEM STATEMENT
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[#EFE6DC]">{project.problem}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#260D14]">{project.problem}</p>
             </div>
 
-            <div className="border border-[#2E1D1B] bg-[#231615]/60 p-4">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C97A4B]">
+            <div className="rounded-2xl border border-[#9B2442]/15 bg-[#F7ECEF] p-4">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9B2442]">
                 <Cpu className="h-3.5 w-3.5" />
-                APPROACH &amp; ARCHITECTURE
+                ARCHITECTURE &amp; APPROACH
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[#EFE6DC]">{project.approach}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#260D14]">{project.approach}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="border border-[#2E1D1B] p-4">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C8B8AA]">
+            <div className="rounded-2xl border border-[#9B2442]/15 p-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5A313D]">
                 HARDWARE BILL
               </div>
-              <ul className="mt-2.5 space-y-1.5 font-mono text-xs text-[#EFE6DC]">
+              <ul className="mt-2.5 space-y-1.5 font-mono text-xs text-[#260D14]">
                 {project.hardware.map((item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 bg-[#C97A4B]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#9B2442]" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="border border-[#2E1D1B] p-4">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C8B8AA]">
-                FIRMWARE &amp; SOFTWARE
+            <div className="rounded-2xl border border-[#9B2442]/15 p-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5A313D]">
+                FIRMWARE &amp; STACK
               </div>
-              <ul className="mt-2.5 space-y-1.5 font-mono text-xs text-[#EFE6DC]">
+              <ul className="mt-2.5 space-y-1.5 font-mono text-xs text-[#260D14]">
                 {project.software.map((item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 bg-[#8C1D2B]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C43B5C]" />
                     {item}
                   </li>
                 ))}
@@ -113,36 +111,36 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
             </div>
           </div>
 
-          <div className="border border-[#2E1D1B] bg-[#231615]/40 p-4">
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C97A4B]">
+          <div className="rounded-2xl border border-[#9B2442]/15 bg-[#EFE0E5]/60 p-4">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9B2442]">
               <AlertTriangle className="h-3.5 w-3.5" />
-              FAILURE &amp; DEBUG LOG
+              DEBUGGING CHALLENGES &amp; NOTES
             </div>
-            <ul className="mt-2.5 space-y-1.5 text-sm text-[#C8B8AA]">
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#5A313D]">
               {project.challenges.map((c) => (
                 <li key={c}>• {c}</li>
               ))}
             </ul>
           </div>
 
-          <div className="border-l-2 border-[#C97A4B] bg-[#5E121C]/25 p-4">
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C97A4B]">
+          <div className="rounded-2xl border-l-4 border-[#9B2442] bg-[#EFE0E5] p-4">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9B2442]">
               <CheckCircle2 className="h-3.5 w-3.5" />
               VERIFIED OUTCOME
             </div>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#EFE6DC]">{project.outcome}</p>
-            <p className="mt-2 font-mono text-[11px] text-[#C8B8AA]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#260D14]">{project.outcome}</p>
+            <p className="mt-2 font-mono text-[11px] text-[#5A313D]">
               NEXT: {project.future}
             </p>
           </div>
 
           {project.github && (
-            <div className="pt-2">
+            <div className="pt-1">
               <a
                 href={project.github}
                 target="_blank"
                 rel="noreferrer"
-                className="stamp-btn inline-flex items-center gap-2 border border-[#8C1D2B] bg-[#8C1D2B] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-[#EFE6DC] hover:bg-[#5E121C]"
+                className="gloss-btn inline-flex items-center gap-2 rounded-full bg-[#9B2442] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#FCF7F8] hover:bg-[#C43B5C]"
               >
                 View Repository
                 <ArrowUpRight className="h-4 w-4" />
@@ -154,4 +152,3 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
     </div>
   )
 }
-
