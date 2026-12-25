@@ -1,4 +1,4 @@
-export type ProjectFilter = 'IoT' | 'Firmware' | 'Edge AI'
+export type ProjectFilter = 'Embedded' | 'IoT' | 'Firmware' | 'Hardware'
 
 export type Project = {
   id: string
@@ -50,19 +50,24 @@ export const profile = {
 
 export const skills = [
   {
-    label: 'Microcontrollers & boards',
-    level: 'HARDWARE',
+    label: 'Microcontrollers',
+    level: 'PLATFORMS',
     items: ['ESP32', 'STM32', 'Arduino', 'Raspberry Pi Pico', 'Raspberry Pi 3 Model A+'],
   },
   {
-    label: 'Firmware & protocols',
+    label: 'Firmware & languages',
     level: 'EMBEDDED',
-    items: ['Embedded C', 'C++', 'GPIO', 'I²C', 'SPI', 'UART', 'Wi-Fi / IoT', 'RTOS concepts'],
+    items: ['Embedded C', 'C++', 'GPIO', 'RTOS concepts'],
   },
   {
-    label: 'Hardware, PCB & test',
+    label: 'Protocols & tools',
+    level: 'INTERFACES',
+    items: ['I²C', 'SPI', 'UART', 'Wi-Fi / IoT', 'KiCad'],
+  },
+  {
+    label: 'Hardware & lab equipment',
     level: 'BENCH',
-    items: ['PCB fault diagnosis', 'Circuit tracing', 'Soldering', 'Component replacement', 'Multimeter', 'Oscilloscope', 'KiCad'],
+    items: ['PCB fault diagnosis', 'Circuit tracing', 'Soldering', 'Component replacement', 'Multimeter', 'Oscilloscope'],
   },
 ]
 
@@ -76,7 +81,7 @@ export const projects: Project[] = [
       'Six ESP32 client nodes report room sensor data to a host and local dashboard. The system has been demonstrated.',
     technologies: ['ESP32 × 6', 'Wi-Fi', 'Sensors', 'Local dashboard'],
     status: 'Completed',
-    filters: ['IoT', 'Firmware'],
+    filters: ['Embedded', 'IoT', 'Firmware', 'Hardware'],
     problem:
       'Bring sensor readings from six rooms into one place and show their status with low-latency updates.',
     approach:
@@ -105,7 +110,7 @@ export const projects: Project[] = [
   {
     id: 'smart-energy-monitor', number: '03', title: 'Smart Energy Monitor', category: 'Energy monitoring',
     description: 'An individual monitoring system covering voltage, current, power, frequency, and energy units on a 240 V AC supply.',
-    technologies: ['ESP32', '240 V AC', 'Energy sensing', 'Dashboard'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    technologies: ['ESP32', '240 V AC', 'Energy sensing', 'Dashboard'], status: 'Completed', filters: ['Embedded', 'IoT', 'Firmware', 'Hardware'],
     problem: 'Bring electrical measurements and usage information into a single monitoring experience.',
     approach: 'Built an energy monitor with display, phone dashboard, website, alerts, remote controls, usage summaries, and next-month bill estimates.',
     hardware: ['ESP32', 'Voltage and current sensing', 'Display'], software: ['Embedded C / C++', 'Measurement display', 'Dashboard'],
@@ -116,7 +121,7 @@ export const projects: Project[] = [
   {
     id: 'smart-attendance', number: '04', title: 'Smart Attendance System', category: 'Computer vision / IoT',
     description: 'A working attendance prototype combining an ESP32-CAM, Raspberry Pi, and OpenCV.',
-    technologies: ['ESP32-CAM', 'Raspberry Pi', 'OpenCV'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    technologies: ['ESP32-CAM', 'Raspberry Pi', 'OpenCV'], status: 'Completed', filters: ['Embedded', 'IoT', 'Firmware', 'Hardware'],
     problem: 'Prototype an attendance workflow using a camera and local computer vision.',
     approach: 'Developed a working prototype around ESP32-CAM capture and Raspberry Pi processing with OpenCV.',
     hardware: ['ESP32-CAM', 'Raspberry Pi'], software: ['OpenCV', 'Image processing'],
@@ -127,7 +132,7 @@ export const projects: Project[] = [
   {
     id: 'smart-garbage', number: '05', title: 'Smart Garbage Management System', category: 'IoT concept',
     description: 'A project entry for a smart garbage management system; implementation details are still being documented.',
-    technologies: ['IoT', 'Embedded systems'], status: 'Planned', filters: ['IoT', 'Firmware'],
+    technologies: ['IoT', 'Embedded systems'], status: 'Planned', filters: ['Embedded', 'IoT', 'Firmware'],
     problem: 'Explore an embedded approach to garbage management.',
     approach: 'Project scope and prototype details are being collected.',
     hardware: ['To be documented'], software: ['To be documented'],
@@ -138,7 +143,7 @@ export const projects: Project[] = [
   {
     id: 'nexus-cloud', number: '06', title: 'NEXUS Cloud', category: 'Connected monitoring',
     description: 'An in-progress cloud extension of the NEXUS monitoring work.',
-    technologies: ['ESP32', 'IoT', 'Cloud'], status: 'In Progress', filters: ['IoT', 'Firmware'],
+    technologies: ['ESP32', 'IoT', 'Cloud'], status: 'In Progress', filters: ['Embedded', 'IoT', 'Firmware', 'Hardware'],
     problem: 'Extend monitoring beyond the local dashboard.',
     approach: 'Cloud integration is in progress; implementation and service details are not yet published.',
     hardware: ['ESP32 nodes'], software: ['Cloud connectivity'],
@@ -149,7 +154,7 @@ export const projects: Project[] = [
   {
     id: 'iot-server', number: '07', title: 'IoT Server', category: 'Connected systems',
     description: 'An IoT server project recognized with first prize at district level.',
-    technologies: ['IoT', 'Server'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    technologies: ['IoT', 'Server'], status: 'Completed', filters: ['Embedded', 'IoT', 'Firmware'],
     problem: 'Connect IoT devices to a server-side system.',
     approach: 'Developed an IoT server project; the specific architecture is not yet documented here.',
     hardware: ['IoT devices'], software: ['IoT server'],
@@ -160,7 +165,7 @@ export const projects: Project[] = [
   {
     id: 'offline-theft-detection', number: '08', title: 'Offline Theft Detection System', category: 'Embedded security',
     description: 'An offline theft-detection project entry; the prototype and component details are not yet documented.',
-    technologies: ['Embedded systems', 'Offline detection'], status: 'Planned', filters: ['Firmware'],
+    technologies: ['Embedded systems', 'Offline detection'], status: 'Planned', filters: ['Embedded', 'Firmware'],
     problem: 'Explore theft detection that can operate without a network connection.',
     approach: 'Project scope and implementation details are being confirmed.',
     hardware: ['To be documented'], software: ['To be documented'],
@@ -171,7 +176,7 @@ export const projects: Project[] = [
   {
     id: 'gatex', number: '09', title: 'GateX', category: 'Proximity-based gate',
     description: 'An ESP32 gate-automation prototype with proximity behavior, OLED feedback, and audible and visual indicators.',
-    technologies: ['ESP32', 'Ultrasonic sensor', 'OLED', 'Buzzer'], status: 'Completed', filters: ['IoT', 'Firmware'],
+    technologies: ['ESP32', 'Ultrasonic sensor', 'OLED', 'Buzzer'], status: 'Completed', filters: ['Embedded', 'IoT', 'Firmware', 'Hardware'],
     problem: 'Prototype proximity-based open/close behavior with a clear status display.',
     approach: 'Built and demonstrated the gate prototype with OLED status, buzzer mute control, and red/green indicators.',
     hardware: ['ESP32', 'Distance sensor', 'OLED', 'Buzzer', 'Status LEDs', 'Mute button'],
@@ -183,7 +188,7 @@ export const projects: Project[] = [
   {
     id: 'stm32-oscilloscope', number: '10', title: 'STM32 Oscilloscope', category: 'Embedded instrumentation',
     description: 'An STM32 oscilloscope prototype; final measurement specifications are not yet documented.',
-    technologies: ['STM32', 'ADC', 'OLED'], status: 'Completed', filters: ['Firmware'],
+    technologies: ['STM32', 'ADC', 'OLED'], status: 'Completed', filters: ['Embedded', 'Firmware', 'Hardware'],
     problem: 'Build an embedded waveform display around STM32 sampling.',
     approach: 'Developed an STM32-based oscilloscope prototype.',
     hardware: ['STM32', 'OLED'], software: ['Embedded C', 'ADC sampling', 'Waveform display'],
@@ -194,7 +199,7 @@ export const projects: Project[] = [
   {
     id: 'stm32-tinyml', number: '11', title: 'STM32 TinyML Classifier', category: 'Embedded ML',
     description: 'A TinyML classifier exploration at the initial development stage.',
-    technologies: ['STM32', 'TinyML'], status: 'In Progress', filters: ['Firmware', 'Edge AI'],
+    technologies: ['STM32', 'TinyML'], status: 'In Progress', filters: ['Embedded', 'Firmware', 'Hardware'],
     problem: 'Explore running a compact classifier on a microcontroller.',
     approach: 'Initial development is underway; no finished implementation is claimed.',
     hardware: ['STM32'], software: ['Embedded C', 'TinyML exploration'],
