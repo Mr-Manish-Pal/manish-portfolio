@@ -28,7 +28,7 @@ import portraitPhoto from './assets/manish-portrait.jpeg'
 import campusPhoto from './assets/manish-campus.png'
 import './App.css'
 
-const projectFilters: ProjectFilter[] = ['IoT', 'Firmware', 'Edge AI']
+const projectFilters: ProjectFilter[] = ['Embedded', 'IoT', 'Firmware', 'Hardware']
 
 function SectionHeading({
   id,
@@ -176,7 +176,7 @@ function App() {
           </div>
           <div className="hero-inner">
             <div className="hero-copy">
-              <p className="hero-kicker"><span className="availability-dot" /> ECE STUDENT <span className="kicker-divider">·</span> MEERUT, INDIA</p>
+              <p className="hero-kicker"><span className="availability-dot" /> ECE STUDENT <span className="kicker-divider">·</span> MEERUT, INDIA <span className="kicker-divider">·</span> OPEN TO COLLABS</p>
               <h1 id="hero-title">BUILDING<br />THINGS THAT<br /><span>WORK.</span></h1>
               <p className="hero-tagline">Embedded systems, firmware, and hardware debugging.</p>
               <p className="hero-description">I’m {profile.name}, an ECE student building with microcontrollers, sensors, and the occasional stubborn circuit.</p>
@@ -261,7 +261,7 @@ function App() {
         <section className="content-section projects-section" id="projects" aria-labelledby="projects-title">
           <div className="section-container">
             <div className="projects-heading">
-              <SectionHeading id="projects-title" index="03" eyebrow="Selected work" title="Projects built to learn by doing." description="Eleven project entries, from shipped builds to clearly marked plans. Expand a row for the hardware, approach, and next steps." />
+            <SectionHeading id="projects-title" index="03" eyebrow="Selected work / build log" title="Projects built to learn by doing." description="Eleven project entries, from demonstrated builds to clearly marked plans. Open a spec sheet for the architecture, hardware, firmware, and debugging notes." />
               <span className="project-count"><strong>{String(projects.length).padStart(2, '0')}</strong><span>PROJECTS<br />SHARED</span></span>
             </div>
 
@@ -354,10 +354,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="project-expanded">
         <ProjectVisual project={project} />
         <div className="project-expanded-copy">
+          <div className="architecture-note"><span>01 / SYSTEM VIEW</span><strong>Hardware architecture</strong><p>{project.hardware.join('  →  ')}</p><small>Illustrative block flow · component layout not to scale</small></div>
           <div><h4>Problem</h4><p>{project.problem}</p></div>
           <div><h4>{project.status === 'Completed' ? 'Build' : project.status === 'In Progress' ? 'Current work' : 'Plan'}</h4><p>{project.approach}</p></div>
           <div><h4>Hardware</h4><ul>{project.hardware.map((item) => <li key={item}>{item}</li>)}</ul></div>
-          <div><h4>Software</h4><ul>{project.software.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          <div><h4>Firmware &amp; stack</h4><ul>{project.software.map((item) => <li key={item}>{item}</li>)}</ul></div>
           <div><h4>Challenges</h4><ul>{project.challenges.map((item) => <li key={item}>{item}</li>)}</ul></div>
           <div><h4>Next</h4><p>{project.future}</p></div>
           {project.github && <a className="project-repo" href={project.github} target="_blank" rel="noreferrer"><Github size={15} /> Repository <ArrowUpRight size={13} /></a>}
@@ -451,13 +452,13 @@ function HeroArtwork() {
 
   return (
     <div className="hero-art reveal" role="group" aria-label="Portrait and hardware studies">
-      <div className="art-switches" role="group" aria-label="Choose portrait or hardware view">
+      <div className="art-switches" role="group" aria-label="Choose portrait, campus, or hardware view">
         <button type="button" aria-pressed={view === 'portrait'} onClick={() => setView('portrait')}>Portrait</button>
         <button type="button" aria-pressed={view === 'campus'} onClick={() => setView('campus')}>Campus</button>
         <button type="button" aria-pressed={view === 'hardware'} onClick={() => setView('hardware')}>Hardware</button>
       </div>
-      {view === 'portrait' && <img className="portrait-image" src={portraitPhoto} alt="Manish Pal wearing a dark blazer" fetchPriority="high" />}
-      {view === 'campus' && <img className="campus-image" src={campusPhoto} alt="Manish Pal standing on campus" />}
+      {view === 'portrait' && <img key="portrait" className="portrait-image art-image" src={portraitPhoto} alt="Manish Pal wearing a dark blazer" fetchPriority="high" decoding="async" />}
+      {view === 'campus' && <img key="campus" className="campus-image art-image" src={campusPhoto} alt="Manish Pal standing on campus" decoding="async" />}
       {view === 'hardware' && (
         <>
           <div className="workbench-fallback" aria-hidden="true">
@@ -475,7 +476,7 @@ function HeroArtwork() {
           </span>
         </>
       )}
-      <span className="scene-caption">{view === 'hardware' ? 'STM32F103C8T6 // HARDWARE STUDY' : view === 'campus' ? 'MANISH PAL // CAMPUS' : 'MANISH PAL // ECE STUDENT'}</span>
+      <span className="scene-caption" aria-live="polite">{view === 'hardware' ? 'ESP32 // HARDWARE BUILD' : view === 'campus' ? 'DVSIET // LAB BENCH' : 'MANISH PAL // ECE STUDENT'}</span>
     </div>
   )
 }
