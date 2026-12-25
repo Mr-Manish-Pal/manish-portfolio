@@ -1,37 +1,36 @@
 import { useState } from 'react'
 import type { Project } from './data/content'
-import { PreloaderCurtain } from './components/PreloaderCurtain'
-import { ScrollTraceRail } from './components/ScrollTraceRail'
+import { SignalProgressBar } from './components/SignalProgressBar'
+import { MagneticReticle } from './components/MagneticReticle'
 import { Navbar } from './components/Navbar'
-import { HeroMonograph } from './components/HeroMonograph'
+import { Hero } from './components/Hero'
 import { MarqueeRule } from './components/MarqueeRule'
-import { AboutBenchStage } from './components/AboutBenchStage'
-import { BuildsAtelier } from './components/BuildsAtelier'
+import { WorkSection } from './components/WorkSection'
+import { AboutSection } from './components/AboutSection'
+import { SkillsSection } from './components/SkillsSection'
+import { AchievementsSection } from './components/AchievementsSection'
+import { ContactSection } from './components/ContactSection'
 import { ProjectDossierModal } from './components/ProjectDossierModal'
-import { SkillsBench } from './components/SkillsBench'
-import { AchievementsLedger } from './components/AchievementsLedger'
-import { ContactColophon } from './components/ContactColophon'
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   return (
-    <div className="min-h-screen bg-[#120D0E] text-[#EFE6DC] relative">
-      <div className="lab-grain" aria-hidden="true" />
-      <PreloaderCurtain />
-      <ScrollTraceRail />
+    <div className="min-h-screen bg-[#F7ECEF] text-[#260D14] relative">
+      <SignalProgressBar />
+      <MagneticReticle />
       <Navbar />
 
       <main>
-        <HeroMonograph />
+        <Hero />
         <MarqueeRule />
-        <AboutBenchStage />
-        <BuildsAtelier onSelectProject={setSelectedProject} />
-        <SkillsBench />
-        <AchievementsLedger />
+        <WorkSection onSelectProject={setSelectedProject} />
+        <AboutSection />
+        <SkillsSection />
+        <AchievementsSection />
       </main>
 
-      <ContactColophon />
+      <ContactSection />
       <ProjectDossierModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
