@@ -16,7 +16,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   return (
-    <div className="min-h-screen bg-[#F7ECEF] text-[#260D14] relative">
+    <div className="min-h-screen text-[#FDF2F4] relative">
       <SignalProgressBar />
       <MagneticReticle />
       <Navbar />
