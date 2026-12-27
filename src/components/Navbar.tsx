@@ -13,13 +13,13 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 sm:px-6 gloss-glass">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 text-[#260D14] focus:outline-none"
+          className="group flex items-center gap-2.5 text-[#FDF2F4] focus:outline-none"
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-[#9B2442] ring-4 ring-[#E6B3BE]/60 transition-transform group-hover:scale-110" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#E85D7D] ring-4 ring-[#F2C8D2]/30 transition-transform group-hover:scale-110" />
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em]">
             MANISH PAL
           </span>
-          <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.16em] text-[#5A313D]">
+          <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.16em] text-[#E6C6CE]">
             // ECE
           </span>
         </a>
@@ -33,11 +33,11 @@ export function Navbar() {
                 href={`#${item.id}`}
                 className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all ${
                   isActive
-                    ? 'bg-[#9B2442] text-[#FCF7F8] shadow-sm'
-                    : 'text-[#5A313D] hover:bg-[#EFE0E5] hover:text-[#260D14]'
+                    ? 'bg-[#F2C8D2] text-[#3A0A15] font-semibold shadow-sm'
+                    : 'text-[#E6C6CE] hover:bg-[#FFFFFF]/10 hover:text-[#FDF2F4]'
                 }`}
               >
-                <span className={isActive ? 'text-[#E6B3BE] mr-1.5' : 'text-[#9B2442] mr-1.5'}>
+                <span className={isActive ? 'text-[#8F1D3A] mr-1.5' : 'text-[#F2C8D2] mr-1.5'}>
                   0{idx + 1}
                 </span>
                 {item.label}
@@ -52,10 +52,10 @@ export function Navbar() {
               href={socialLinks.resume}
               target="_blank"
               rel="noreferrer"
-              className="gloss-btn inline-flex items-center gap-1.5 rounded-full bg-[#9B2442] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FCF7F8] hover:bg-[#C43B5C]"
+              className="gloss-btn inline-flex items-center gap-1.5 rounded-full border border-[#F2C8D2]/40 bg-[#8F1D3A] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FDF2F4] hover:bg-[#B02548]"
             >
               Resume
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#F2C8D2]" />
             </a>
           )}
         </div>
@@ -65,7 +65,7 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label="Toggle navigation menu"
-          className="md:hidden gloss-btn rounded-xl border border-[#9B2442]/25 bg-[#FCF7F8] p-2 text-[#260D14]"
+          className="md:hidden gloss-btn rounded-xl border border-[#F2C8D2]/25 bg-[#3A0A15]/70 p-2 text-[#FDF2F4]"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -79,13 +79,13 @@ export function Navbar() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-xl px-3 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-[#260D14] hover:bg-[#EFE0E5]"
+                className="flex items-center justify-between rounded-xl px-3 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-[#FDF2F4] hover:bg-[#FFFFFF]/10"
               >
                 <span>
-                  <span className="text-[#9B2442] mr-2">0{idx + 1}</span>
+                  <span className="text-[#F2C8D2] mr-2">0{idx + 1}</span>
                   {item.label}
                 </span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#5A313D]" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#E6C6CE]" />
               </a>
             ))}
             {socialLinks.resumeAvailable && (
@@ -93,10 +93,10 @@ export function Navbar() {
                 href={socialLinks.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="gloss-btn mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#9B2442] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#FCF7F8]"
+                className="gloss-btn mt-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[#F2C8D2]/35 bg-[#8F1D3A] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#FDF2F4]"
               >
                 Open Resume PDF
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 text-[#F2C8D2]" />
               </a>
             )}
           </div>
