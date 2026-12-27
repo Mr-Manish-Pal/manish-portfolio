@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #F7ECEF;
-  --color-surface: #FCF7F8;
-  --color-tint: #EFE0E5;
-  --color-ink: #260D14;
-  --color-ink-muted: #5A313D;
-  --color-burgundy: #9B2442;
-  --color-garnet: #C43B5C;
-  --color-rose-gold: #E6B3BE;
+  --color-canvas: #4A0E1C;
+  --color-surface: #5D1426;
+  --color-tint: #3D0B17;
+  --color-ink: #FDF2F4;
+  --color-ink-muted: #E6C6CE;
+  --color-burgundy: #8F1D3A;
+  --color-garnet: #E85D7D;
+  --color-rose-gold: #F2C8D2;
 
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -16,22 +16,22 @@
 }
 
 :root {
-  color-scheme: light;
-  --bg-canvas: #F7ECEF;
-  --bg-surface: #FCF7F8;
-  --bg-tint: #EFE0E5;
-  --ink-primary: #260D14;
-  --ink-secondary: #5A313D;
-  --accent-burgundy: #9B2442;
-  --accent-garnet: #C43B5C;
-  --accent-rose-gold: #E6B3BE;
-  --border-glass: rgba(155, 36, 66, 0.22);
+  color-scheme: dark;
+  --bg-canvas: #4A0E1C;
+  --bg-surface: #5D1426;
+  --bg-tint: #3D0B17;
+  --ink-primary: #FDF2F4;
+  --ink-secondary: #E6C6CE;
+  --accent-burgundy: #8F1D3A;
+  --accent-garnet: #E85D7D;
+  --accent-rose-gold: #F2C8D2;
+  --border-glass: rgba(242, 200, 210, 0.22);
   --gloss-sheen: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.14) 38%,
-    rgba(230, 179, 190, 0.06) 62%,
-    rgba(255, 255, 255, 0.42) 100%
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(242, 200, 210, 0.03) 62%,
+    rgba(255, 255, 255, 0.11) 100%
   );
 }
 
@@ -44,6 +44,10 @@ html {
 
 body {
   background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 15% 8%, rgba(143, 29, 58, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 88% 22%, rgba(196, 59, 92, 0.28) 0%, transparent 60%),
+    linear-gradient(180deg, #521020 0%, #4A0E1C 45%, #3A0A15 100%);
   color: var(--ink-primary);
   overflow-x: hidden;
   position: relative;
@@ -52,29 +56,31 @@ body {
 /* Subtle ruled editorial stock grid */
 .zine-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(155, 36, 66, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(155, 36, 66, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(242, 200, 210, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 200, 210, 0.065) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
-/* Frosted wine-glass surface */
+/* Frosted burgundy glass surface */
 .gloss-glass {
-  background: rgba(252, 247, 248, 0.78);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: rgba(67, 12, 26, 0.78);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
   border: 1px solid var(--border-glass);
-  box-shadow: 0 20px 50px -20px rgba(82, 16, 33, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 50px -20px rgba(20, 3, 7, 0.55);
 }
 
-/* Glossy elevated card with diagonal sheen sweep */
+/* Glossy elevated burgundy card with diagonal sheen sweep */
 .gloss-card {
   position: relative;
   overflow: hidden;
-  background: var(--bg-surface);
+  background: linear-gradient(155deg, rgba(107, 25, 45, 0.82) 0%, rgba(77, 15, 30, 0.92) 100%);
   border: 1px solid var(--border-glass);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 20px 50px -20px rgba(82, 16, 33, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 50px -20px rgba(18, 2, 6, 0.52);
   transition:
     transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -87,21 +93,21 @@ body {
   position: absolute;
   inset: 0;
   background: var(--gloss-sheen);
-  opacity: 0.35;
+  opacity: 0.45;
   transform: translateX(-18%) translateY(-10%);
   transition: opacity 320ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gloss-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(155, 36, 66, 0.42);
+  border-color: rgba(242, 200, 210, 0.48);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 26px 60px -22px rgba(82, 16, 33, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 26px 60px -22px rgba(18, 2, 6, 0.65);
 }
 
 .gloss-card:hover::after {
-  opacity: 0.72;
+  opacity: 0.9;
   transform: translateX(8%) translateY(4%);
 }
 
