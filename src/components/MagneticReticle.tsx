@@ -53,8 +53,8 @@ export function MagneticReticle() {
       aria-hidden="true"
       className={`pointer-events-none fixed top-0 left-0 z-50 rounded-full border transition-[width,height,border-color,background-color] duration-150 ${
         active
-          ? 'h-9 w-9 border-[#9B2442] bg-[#9B2442]/10'
-          : 'h-5 w-5 border-[#9B2442]/45 bg-transparent'
+          ? 'h-9 w-9 border-[#F2C8D2] bg-[#F2C8D2]/15'
+          : 'h-5 w-5 border-[#F2C8D2]/50 bg-transparent'
       }`}
     />
   )
