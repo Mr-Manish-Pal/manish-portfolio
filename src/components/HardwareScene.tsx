@@ -25,7 +25,7 @@ export default function HardwareScene() {
     const height = container.clientHeight || 340
 
     const scene = new THREE.Scene()
-    scene.background = new THREE.Color('#EFE0E5')
+    scene.background = new THREE.Color('#3D0B17')
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100)
     camera.position.set(0, 2.2, 4.3)
@@ -36,53 +36,53 @@ export default function HardwareScene() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     container.appendChild(renderer.domElement)
 
-    // Glossy studio lighting
-    const ambient = new THREE.AmbientLight('#FCF7F8', 0.9)
+    // Glossy studio lighting on deep burgundy stage
+    const ambient = new THREE.AmbientLight('#F2C8D2', 0.65)
     scene.add(ambient)
 
-    const keyLight = new THREE.DirectionalLight('#FFFFFF', 1.4)
+    const keyLight = new THREE.DirectionalLight('#FDF2F4', 1.65)
     keyLight.position.set(3, 5, 4)
     scene.add(keyLight)
 
-    const rimLight = new THREE.DirectionalLight('#C43B5C', 1.0)
+    const rimLight = new THREE.DirectionalLight('#E85D7D', 1.35)
     rimLight.position.set(-4, 2, -3)
     scene.add(rimLight)
 
     const rig = new THREE.Group()
     scene.add(rig)
 
-    // Glossy burgundy PCB substrate
+    // Glossy lacquered burgundy PCB substrate
     const pcbGeo = new THREE.BoxGeometry(2.8, 0.12, 1.9)
     const pcbMat = new THREE.MeshStandardMaterial({
-      color: '#9B2442',
-      roughness: 0.25,
-      metalness: 0.2,
+      color: '#8F1D3A',
+      roughness: 0.22,
+      metalness: 0.25,
     })
     const pcb = new THREE.Mesh(pcbGeo, pcbMat)
     rig.add(pcb)
 
     // Rose-gold edge frame
     const edges = new THREE.EdgesGeometry(pcbGeo)
-    const edgeMat = new THREE.LineBasicMaterial({ color: '#E6B3BE' })
+    const edgeMat = new THREE.LineBasicMaterial({ color: '#F2C8D2' })
     rig.add(new THREE.LineSegments(edges, edgeMat))
 
-    // Dark-plum MCU package
+    // Deep plum MCU package
     const mcuGeo = new THREE.BoxGeometry(0.76, 0.14, 0.76)
     const mcuMat = new THREE.MeshStandardMaterial({
-      color: '#260D14',
-      roughness: 0.3,
-      metalness: 0.35,
+      color: '#1F060C',
+      roughness: 0.28,
+      metalness: 0.4,
     })
     const mcu = new THREE.Mesh(mcuGeo, mcuMat)
     mcu.position.set(0, 0.13, 0)
     rig.add(mcu)
 
-    // Rose-gold pins
+    // Champagne rose-gold pins
     const pinGeo = new THREE.BoxGeometry(0.06, 0.05, 0.14)
     const pinMat = new THREE.MeshStandardMaterial({
-      color: '#E6B3BE',
-      roughness: 0.22,
-      metalness: 0.75,
+      color: '#F2C8D2',
+      roughness: 0.2,
+      metalness: 0.8,
     })
     for (let i = -3; i <= 3; i++) {
       const pTop = new THREE.Mesh(pinGeo, pinMat)
@@ -94,8 +94,8 @@ export default function HardwareScene() {
       rig.add(pBottom)
     }
 
-    // Trace lines
-    const traceMat = new THREE.LineBasicMaterial({ color: '#FCF7F8' })
+    // Ivory-rose trace lines
+    const traceMat = new THREE.LineBasicMaterial({ color: '#FDF2F4' })
     const tracePaths = [
       [new THREE.Vector3(-0.4, 0.07, 0), new THREE.Vector3(-1.1, 0.07, 0), new THREE.Vector3(-1.1, 0.07, 0.6)],
       [new THREE.Vector3(0.4, 0.07, 0.1), new THREE.Vector3(1.1, 0.07, 0.1), new THREE.Vector3(1.1, 0.07, -0.55)],
@@ -159,22 +159,22 @@ export default function HardwareScene() {
   return (
     <div className="relative h-[340px] sm:h-[380px] w-full">
       <div ref={containerRef} className="h-full w-full cursor-crosshair" />
-      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-[#FCF7F8]/90 px-3 py-2 backdrop-blur-md border border-[#9B2442]/15">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5A313D]">
+      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-[#F2C8D2]/25 bg-[#3A0A15]/85 px-3 py-2 backdrop-blur-md">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E6C6CE]">
           GLOSSY BURGUNDY PCB
         </span>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setWireframe((w) => !w)}
-            className="gloss-btn rounded-full border border-[#9B2442]/25 bg-[#FCF7F8] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#260D14]"
+            className="gloss-btn rounded-full border border-[#F2C8D2]/30 bg-[#5D1426] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#FDF2F4] hover:border-[#F2C8D2]"
           >
             {wireframe ? 'Solid' : 'Wireframe'}
           </button>
           <button
             type="button"
             onClick={() => setAutoSpin((s) => !s)}
-            className="gloss-btn rounded-full bg-[#9B2442] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#FCF7F8]"
+            className="gloss-btn rounded-full bg-[#F2C8D2] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#3A0A15]"
           >
             {autoSpin ? 'Pointer' : 'Auto'}
           </button>
